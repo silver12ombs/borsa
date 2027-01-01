@@ -48,6 +48,7 @@ cg = round(num(r'hold\s*<strong>([\d.]+)\s*million', get("https://metalcharts.or
 lh = get("https://lbma.org.uk")
 lg = num(r'gold held in London vaults was\s*([\d,]+)\s*tonnes', lh, 9771.0)
 ls = num(r'were also\s*([\d,]+)\s*tonnes of silver', lh, 27992.0)
+
 td = now.strftime("%m-%d")
 hist = old.get("history", {
     "labels": ["10-01", "11-01", "12-01", "12-15", "12-31", td],
@@ -96,11 +97,17 @@ m4 = re.findall(r'لیرە.*?[كک]ڕین\s*([\d,]{3,4})', ts, re.S)
 if m4: loc["lira_buy"] = m4[-1]
 
 bg = get("https://bayargolds.com")
-for k, key in [("22K", "g22"), ("21K", "g21"), ("18K", "g18"), ("14K", "g14")]:
-    m = re.search(rf'{k}.*?([5-9]\d{{2}},\d{{3}})', bg, re.S)
-    if m: loc[key] = m.group(1)
+all_nums = re.findall(r'\b([5-9]\d{2},\d{3})\b', bg)
+unique_nums = []
+for n in all_nums:
+    if n not in unique_nums:
+        unique_nums.append(n)
 
-moz = re.search(r'([3-4],\d{3}\.\d{2})', bg)
+valid_gold = sorted([n for n in unique_nums if 500000 <= int(n.replace(',', '')) <= 999999], key=lambda x: int(x.replace(',', '')), reverse=True)
+if len(valid_gold) >= 4:
+    loc["g22"], loc["g21"], loc["g18"], loc["g14"] = valid_gold[0], valid_gold[1], valid_gold[2], valid_gold[3]
+
+moz = re.search(r'\b([2-5],\d{3}\.\d{2})\b', bg)
 if moz: loc["ounce_gold"] = moz.group(1)
 
 gp = float(loc.get("ounce_gold", "3,576.32").replace(',', ''))
