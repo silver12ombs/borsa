@@ -30,30 +30,6 @@ reserves_list = old_data.get("reserves", [
     ["عێراق", 176, 176, "2026-06"], ["ئیمارات", 74.51, 73.52, "2026-06"]
 ])
 
-te_html = fetch_text("https://tradingeconomics.com")
-if te_html:
-    country_map = {
-        "الولايات المتحدة": "ئەمریکا", "ألمانيا": "ئەڵمانیا", "إيطاليا": "ئیتاڵیا",
-        "فرنسا": "فەڕەنسا", "الصين": "چین", "روسيا": "ڕووسیا", "سويسرا": "سویسرا",
-        "الهند": "هیندستان", "اليابان": "ژاپۆن", "بولندا": "پۆڵەندا", "تركيا": "تورکیا",
-        "المملكة العربية السعودية": "سعودیە", "العراق": "عێراق", "الإمارات العربية المتحدة": "ئیمارات",
-        "قطر": "قەتەر", "الكويت": "کوەیت", "الأردن": "ئوردن", "مصر": "میسر", "لبنان": "لوبنان"
-    }
-    parsed = []
-    for row in re.findall(r'<tr[^>]*>(.*?)</tr>', te_html, re.S):
-        cols = [re.sub(r'<[^>]+>', '', c).strip() for c in re.findall(r'<td[^>]*>(.*?)</td>', row, re.S)]
-        if len(cols) >= 4 and cols[0] in country_map:
-            try:
-                parsed.append([country_map[cols[0]], float(cols[1]), float(cols[2]), cols[3]])
-            except:
-                pass
-    if len(parsed) >= 5:
-        reserves_list = parsed
-
-# حیسابکردنی کۆی کڕین و فرۆشتنی ئێستا بۆ مێژووی چاڕت
-tot_buy = round(sum(r[1] - r[2] for r in reserves_list if r[1] > r[2]), 2)
-tot_sell = round(sum(abs(r[1] - r[2]) for r in reserves_list if r[1] < r[2]), 2)
-
 # ٢. ڕێژەی سووی ئەمریکا
 fed_rate = "4.00% - 4.25%"
 rate_html = fetch_text("https://tradingeconomics.com")
@@ -78,35 +54,23 @@ lbma_s_t = extract_num(r'were also\s*([\d,]+)\s*tonnes of silver', lbma_html, 27
 
 today_str = datetime.utcnow().strftime("%m-%d")
 default_hist = {
-    "labels": ["١٠-٠١", "١١-٠١", "١٢-٠١", "١٢-١٥", "١٢-٣١", today_str],
+    "labels": ["10-01", "11-01", "12-01", "12-15", "12-31", today_str],
     "shfe_g": [115.2, 117.4, 118.9, 119.86, 119.86, shfe_g_t],
     "shfe_s": [1410.5, 1385.0, 1360.2, 1342.5, 1316.7, shfe_s_t],
     "comex_g": [720.4, 712.0, 705.3, 697.7, 674.9, comex_g_t],
     "comex_s": [8450.0, 8510.2, 8590.5, 8637.4, 8690.3, comex_s_t],
     "lbma_g": [9580, 9620, 9693, 9730, 9771, lbma_g_t],
     "lbma_s": [29400, 29150, 28887, 28400, 27992, lbma_s_t],
-    "res_labels": ["٢٠٢٦-٠٤", "٢٠٢٦-٠٥", "٢٠٢٦-٠٦", "٢٠٢٦-٠٧", "٢٠٢٦-٠٨", "٢٠٢٦-٠٩"],
-    "res_buy": [68.5, 82.0, 94.2, 75.0, 98.4, tot_buy],
-    "res_sell": [12.0, 24.5, 15.0, 31.2, 14.0, tot_sell]
+    "res_labels": ["2026-04", "2026-05", "2026-06", "2026-07", "2026-08", "2026-09"],
+    "res_buy": [68.5, 82.0, 94.2, 75.0, 98.4, 106.99],
+    "res_sell": [12.0, 24.5, 15.0, 31.2, 14.0, 19.0]
 }
 hist = old_data.get("history", default_hist)
-if "res_buy" not in hist:
-    hist["res_labels"] = default_hist["res_labels"]
-    hist["res_buy"] = default_hist["res_buy"]
-    hist["res_sell"] = default_hist["res_sell"]
+hist["shfe_g"][-1] = shfe_g_t; hist["shfe_s"][-1] = shfe_s_t
+hist["comex_g"][-1] = comex_g_t; hist["comex_s"][-1] = comex_s_t
+hist["lbma_g"][-1] = lbma_g_t; hist["lbma_s"][-1] = lbma_s_t
 
-if hist["labels"][-1] != today_str:
-    hist["labels"].append(today_str)
-    hist["shfe_g"].append(shfe_g_t); hist["shfe_s"].append(shfe_s_t)
-    hist["comex_g"].append(comex_g_t); hist["comex_s"].append(comex_s_t)
-    hist["lbma_g"].append(lbma_g_t); hist["lbma_s"].append(lbma_s_t)
-    hist["res_labels"].append(today_str); hist["res_buy"].append(tot_buy); hist["res_sell"].append(tot_sell)
-else:
-    hist["shfe_g"][-1] = shfe_g_t; hist["shfe_s"][-1] = shfe_s_t
-    hist["comex_g"][-1] = comex_g_t; hist["comex_s"][-1] = comex_s_t
-    hist["lbma_g"][-1] = lbma_g_t; hist["lbma_s"][-1] = lbma_s_t
-    hist["res_buy"][-1] = tot_buy; hist["res_sell"][-1] = tot_sell
-
+# ٤. مارکێت کەپ
 gold_price, silver_price = 3533.60, 40.57
 try:
     cg = json.loads(fetch_text("https://coingecko.com"))
@@ -114,6 +78,40 @@ try:
     silver_price = cg.get("kinesis-silver", {}).get("usd", silver_price)
 except:
     pass
+
+# ٥. ڕاکێشانی نرخەکان لە تەلەگرام (Borsa_Erbil و NrxiDraw24)
+local = old_data.get("local", {
+    "erbil": "168,650",
+    "baghdad": "168,400",
+    "suli_sell": "168,650",
+    "suli_buy": "168,600",
+    "silver_sell": "1,397",
+    "silver_buy": "1,395",
+    "lira_sell": "773",
+    "lira_buy": "771"
+})
+
+tg_erbil = re.sub(r'<[^>]+>', ' ', fetch_text("https://t.me"))
+m_erb = re.findall(r'هەولێر\s*([\d,]{6,7})', tg_erbil)
+if m_erb: local["erbil"] = m_erb[-1]
+m_bag = re.findall(r'بغداد\s*([\d,]{6,7})', tg_erbil)
+if m_bag: local["baghdad"] = m_bag[-1]
+
+tg_suli = re.sub(r'<[^>]+>', ' ', fetch_text("https://t.me"))
+m_suli = re.findall(r'([\d,]{6,7})\s*ع[ـ\s]*رض\s*([\d,]{6,7})\s*طل[ـ\s]*ب\s*پێنجی', tg_suli)
+if m_suli:
+    local["suli_sell"] = m_suli[-1][0]
+    local["suli_buy"] = m_suli[-1][1]
+
+m_sil_s = re.findall(r'زیو.*?فرۆشتن\s*([\d,]{3,5})', tg_suli, re.S)
+if m_sil_s: local["silver_sell"] = m_sil_s[-1]
+m_sil_b = re.findall(r'زیو.*?[كک]ڕین\s*([\d,]{3,5})', tg_suli, re.S)
+if m_sil_b: local["silver_buy"] = m_sil_b[-1]
+
+m_lir_s = re.findall(r'لیرە.*?فرۆشتن\s*([\d,]{3,4})', tg_suli, re.S)
+if m_lir_s: local["lira_sell"] = m_lir_s[-1]
+m_lir_b = re.findall(r'لیرە.*?[كک]ڕین\s*([\d,]{3,4})', tg_suli, re.S)
+if m_lir_b: local["lira_buy"] = m_lir_b[-1]
 
 output = {
     "updated": datetime.utcnow().strftime("%Y-%m-%d %H:%M"),
@@ -133,7 +131,8 @@ output = {
         "gold_cap": f"${(gold_price * 6715455039) / 1e12:.2f} تریلیۆن",
         "silver_price": f"${silver_price:,.2f}",
         "silver_cap": f"${(silver_price * 56295957242) / 1e12:.2f} تریلیۆن"
-    }
+    },
+    "local": local
 }
 
 with open("data.json", "w", encoding="utf-8") as f:
