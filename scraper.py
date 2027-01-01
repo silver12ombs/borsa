@@ -19,7 +19,7 @@ if os.path.exists("data.json"):
     except:
         pass
 
-# ١. یەدەگی زێڕی وڵاتان
+# ١. یەدەگی زێڕ
 reserves_list = old_data.get("reserves", [
     ["ئەمریکا", 8133, 8133, "2026-09"], ["ئەڵمانیا", 3349, 3349, "2026-09"],
     ["ئیتاڵیا", 2452, 2452, "2026-06"], ["فەڕەنسا", 2437, 2437, "2026-06"],
@@ -70,25 +70,14 @@ hist["shfe_g"][-1] = shfe_g_t; hist["shfe_s"][-1] = shfe_s_t
 hist["comex_g"][-1] = comex_g_t; hist["comex_s"][-1] = comex_s_t
 hist["lbma_g"][-1] = lbma_g_t; hist["lbma_s"][-1] = lbma_s_t
 
-# ٤. مارکێت کەپ
-gold_price, silver_price = 3533.60, 40.57
-try:
-    cg = json.loads(fetch_text("https://coingecko.com"))
-    gold_price = cg.get("pax-gold", {}).get("usd", gold_price)
-    silver_price = cg.get("kinesis-silver", {}).get("usd", silver_price)
-except:
-    pass
-
-# ٥. ڕاکێشانی نرخەکان لە تەلەگرام (Borsa_Erbil و NrxiDraw24)
+# ٤. ڕاکێشانی نرخەکانی تەلەگرام + بەیار گۆڵد (زێڕەکان و ئۆنسە)
 local = old_data.get("local", {
-    "erbil": "168,650",
-    "baghdad": "168,400",
-    "suli_sell": "168,650",
-    "suli_buy": "168,600",
-    "silver_sell": "1,397",
-    "silver_buy": "1,395",
-    "lira_sell": "773",
-    "lira_buy": "771"
+    "erbil": "168,650", "baghdad": "168,400",
+    "suli_sell": "168,650", "suli_buy": "168,600",
+    "silver_sell": "1,397", "silver_buy": "1,395",
+    "lira_sell": "773", "lira_buy": "771",
+    "g22": "908,807", "g21": "867,497", "g18": "743,569", "g14": "578,331",
+    "bg_gold_oz": "3,576.32", "bg_silver_oz": "42.27"
 })
 
 tg_erbil = re.sub(r'<[^>]+>', ' ', fetch_text("https://t.me"))
@@ -112,6 +101,28 @@ m_lir_s = re.findall(r'لیرە.*?فرۆشتن\s*([\d,]{3,4})', tg_suli, re.S)
 if m_lir_s: local["lira_sell"] = m_lir_s[-1]
 m_lir_b = re.findall(r'لیرە.*?[كک]ڕین\s*([\d,]{3,4})', tg_suli, re.S)
 if m_lir_b: local["lira_buy"] = m_lir_b[-1]
+
+# ڕاکێشانی عەیارەکانی زێڕ و ئۆنسەی زێڕ و زیو لە Bayar Gold
+bg_html = re.sub(r'<[^>]+>', ' ', fetch_text("https://bayargolds.com"))
+for k, key in [("22K Gold", "g22"), ("21K Gold", "g21"), ("18K Gold", "g18"), ("14K Gold", "g14")]:
+    m_g = re.search(rf'{k}.*?([\d,]{{6,7}})', bg_html, re.S)
+    if m_g: local[key] = m_g.group(1)
+
+m_goz = re.search(r'ئۆنسە.*?([\d,]+\.\d{2})\s*دۆلار', bg_html, re.S)
+if m_goz: local["bg_gold_oz"] = m_goz.group(1)
+
+m_soz = re.search(r'ئۆنسەی زیو.*?([\d,]+\.\d{2})\s*دۆلار', bg_html, re.S)
+if m_soz: local["bg_silver_oz"] = m_soz.group(1)
+
+# ٥. مارکێت کەپ (بەکارهێنانی ئۆنسەکەی بەیار گۆڵد یان CoinGecko)
+gold_price = float(local["bg_gold_oz"].replace(',', ''))
+silver_price = float(local["bg_silver_oz"].replace(',', ''))
+try:
+    cg = json.loads(fetch_text("https://coingecko.com"))
+    if not m_goz: gold_price = cg.get("pax-gold", {}).get("usd", gold_price)
+    if not m_soz: silver_price = cg.get("kinesis-silver", {}).get("usd", silver_price)
+except:
+    pass
 
 output = {
     "updated": datetime.utcnow().strftime("%Y-%m-%d %H:%M"),
