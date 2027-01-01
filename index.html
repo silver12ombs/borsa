@@ -104,16 +104,21 @@ nav button.a{color:#fbbf24;font-weight:bold;background:rgba(251,191,36,.1)}
 const fallback=[["ئەمریکا",8133,8133,"2026-09"],["ئەڵمانیا",3349,3349,"2026-09"],["ئیتاڵیا",2452,2452,"2026-06"],["فەڕەنسا",2437,2437,"2026-06"],["چین",2410,2346,"2026-09"],["ڕووسیا",2264,2283,"2026-09"],["سویسرا",1040,1040,"2026-06"],["هیندستان",881,881,"2026-09"],["ژاپۆن",846,846,"2026-09"],["پۆڵەندا",673,632,"2026-09"],["تورکیا",532,531,"2026-09"],["سعودیە",323,323,"2026-06"],["عێراق",176,176,"2026-06"],["ئیمارات",74.51,73.52,"2026-06"]];
 let chartInstances = {};
 let globalHist = {
-    labels: ["١٠-٠١", "١١-٠١", "١٢-٠١", "١٢-١٥", "١٢-٣١", "٠١-٠١"],
-    shfe_g: [115.2, 117.4, 118.9, 119.86, 119.86, 119.86], shfe_s: [1410.5, 1385.0, 1360.2, 1342.5, 1316.7, 1316.7],
-    comex_g: [720.4, 712.0, 705.3, 697.7, 674.9, 674.9], comex_s: [8450.0, 8510.2, 8590.5, 8637.4, 8690.3, 8690.3],
-    lbma_g:, lbma_s:,
-    res_labels: ["٢٠٢٦-٠٤", "٢٠٢٦-٠٥", "٢٠٢٦-٠٦", "٢٠٢٦-٠٧", "٢٠٢٦-٠٨", "٢٠٢٦-٠٩"],
-    res_buy: [68.5, 82.0, 94.2, 75.0, 98.4, 106.99], res_sell: [12.0, 24.5, 15.0, 31.2, 14.0, 19.0]
+    labels: ["10-01", "11-01", "12-01", "12-15", "12-31", "01-01"],
+    shfe_g: [115.2, 117.4, 118.9, 119.86, 119.86, 119.86],
+    shfe_s: [1410.5, 1385.0, 1360.2, 1342.5, 1316.7, 1316.7],
+    comex_g: [720.4, 712.0, 705.3, 697.7, 674.9, 674.9],
+    comex_s: [8450.0, 8510.2, 8590.5, 8637.4, 8690.3, 8690.3],
+    lbma_g:,
+    lbma_s:,
+    res_labels: ["2026-04", "2026-05", "2026-06", "2026-07", "2026-08", "2026-09"],
+    res_buy: [68.5, 82.0, 94.2, 75.0, 98.4, 106.99],
+    res_sell: [12.0, 24.5, 15.0, 31.2, 14.0, 19.0]
 };
 
 function drawReservesChart(){
-    const ctx = document.getElementById('reservesHistoryChart'); if(!ctx) return;
+    const ctx = document.getElementById('reservesHistoryChart');
+    if(!ctx || typeof Chart === 'undefined') return;
     if(chartInstances['resHist']) chartInstances['resHist'].destroy();
     chartInstances['resHist'] = new Chart(ctx, {
         type: 'line',
@@ -140,12 +145,13 @@ function renderReserves(list){
     document.getElementById('buyBar').style.width = `${buyPct}%`; document.getElementById('sellBar').style.width = `${sellPct}%`;
     document.getElementById('netStatus').innerHTML = net >= 0 ? `پوختەی گشتی: <b class="up">+${net} تەن کڕینی زیاتر</b> لە فرۆشتن` : `پوختەی گشتی: <b class="dn">${net} تەن فرۆشتنی زیاتر</b> لە کڕین`;
     globalHist.res_buy[globalHist.res_buy.length - 1] = totalBuy; globalHist.res_sell[globalHist.res_sell.length - 1] = totalSell;
-    setTimeout(drawReservesChart, 50);
+    setTimeout(drawReservesChart, 100);
 }
 renderReserves(fallback);
 
 function drawChart(id, labels, data, color, label){
-    const ctx = document.getElementById(id); if(!ctx) return;
+    const ctx = document.getElementById(id);
+    if(!ctx || typeof Chart === 'undefined') return;
     if(chartInstances[id]) chartInstances[id].destroy();
     chartInstances[id] = new Chart(ctx, {
         type: 'line',
@@ -173,7 +179,7 @@ function renderVaults(v){
         const sSt = sDiff > 0 ? `<span class="up">زیادی کردووە (+${sDiff} تەن | +${sPct}%)</span>` : sDiff < 0 ? `<span class="dn">کەمی کردووە (${sDiff} تەن | ${sPct}%)</span>` : `<span class="eq">جێگیرە (0 تەن | 0%)</span>`;
         return `<div class="c"><div class="v-title">${item.name}</div><div class="v-row"><span>🥇 کۆگای زێڕ</span><b style="color:#fbbf24">${item.gCur.toLocaleString()} تەن</b>${gSt}</div><div class="v-row"><span>🥈 کۆگای زیو</span><b style="color:#cbd5e1">${item.sCur.toLocaleString()} تەن</b>${sSt}</div><div class="chart-box"><div class="chart-tabs"><button class="active-s" onclick="switchVaultChart('${item.id}','s',this)">📈 چاڕتی زیو (تەن)</button><button onclick="switchVaultChart('${item.id}','g',this)">📈 چاڕتی زێڕ (تەن)</button></div><canvas id="chart_${item.id}"></canvas></div></div>`;
     }).join('');
-    setTimeout(() => { drawChart('chart_shfe', globalHist.labels, globalHist.shfe_s, '#cbd5e1', 'زیو (تەن)'); drawChart('chart_comex', globalHist.labels, globalHist.comex_s, '#cbd5e1', 'زیو (تەن)'); drawChart('chart_lbma', globalHist.labels, globalHist.lbma_s, '#cbd5e1', 'زیو (تەن)'); }, 50);
+    setTimeout(() => { drawChart('chart_shfe', globalHist.labels, globalHist.shfe_s, '#cbd5e1', 'زیو (تەن)'); drawChart('chart_comex', globalHist.labels, globalHist.comex_s, '#cbd5e1', 'زیو (تەن)'); drawChart('chart_lbma', globalHist.labels, globalHist.lbma_s, '#cbd5e1', 'زیو (تەن)'); }, 100);
 }
 renderVaults({ shfe_g: 119.86, shfe_g_prev: 119.86, shfe_s: 1316.7, shfe_s_prev: 1342.5, comex_g: 674.9, comex_g_prev: 697.7, comex_s: 8690.3, comex_s_prev: 8637.4, lbma_g: 9771, lbma_g_prev: 9693.5, lbma_s: 27992, lbma_s_prev: 28887.5 });
 
