@@ -3,8 +3,10 @@
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>بۆرسە</title>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon.png.jpg">
 <style>
-body{background:#0f172a;color:#f8fafc;font-family:sans-serif;margin:0;padding:12px 10px 75px}
+body{background:#0f172a;color:#f8fafc;font-family:sans-serif;margin:0;padding:12px 10px 75px;-webkit-user-select:none;user-select:none}
 h2{color:#fbbf24;font-size:1.05rem;margin:0 0 12px;display:flex;justify-content:space-between;align-items:center}
 h3{color:#cbd5e1;font-size:.92rem;margin:14px 0 8px}
 .c{background:#1e293b;padding:12px;border-radius:10px;margin-bottom:12px;border:1px solid #334155;overflow-x:auto}
@@ -121,6 +123,7 @@ nav button.a{color:#fbbf24;font-weight:bold;background:rgba(251,191,36,.1)}
 <button id="b_s4" onclick="t('s4')">مارکێت کەپ</button>
 <button id="b_s2" onclick="t('s2')">ڕێژەی سوو</button>
 </nav>
+
 <script>
 const fb=[["ئەمریکا",8133,8133,"2026-09"],["ئەڵمانیا",3349,3349,"2026-09"],["ئیتاڵیا",2452,2452,"2026-06"],["فەڕەنسا",2437,2437,"2026-06"],["چین",2410,2346,"2026-09"],["ڕووسیا",2264,2283,"2026-09"],["سویسرا",1040,1040,"2026-06"],["هیندستان",881,881,"2026-09"],["ژاپۆن",846,846,"2026-09"],["پۆڵەندا",673,632,"2026-09"],["تورکیا",532,531,"2026-09"],["سعودیە",323,323,"2026-06"],["عێراق",176,176,"2026-06"],["ئیمارات",74.51,73.52,"2026-06"]];
 let gh={
@@ -251,6 +254,8 @@ localStorage.setItem('activeTab', id);
 }
 const saved=localStorage.getItem('activeTab');
 if(saved && document.getElementById(saved)) t(saved);
+
+if('serviceWorker' in navigator){navigator.serviceWorker.register('./sw.js');}
 </script>
 </body>
 </html>
