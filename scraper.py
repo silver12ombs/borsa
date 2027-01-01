@@ -9,11 +9,26 @@ def get(u):
     except:
         return ""
 
-old = json.load(open("data.json", encoding="utf-8")) if os.path.exists("data.json") else {}
+old = {}
+if os.path.exists("data.json"):
+    try:
+        with open("data.json", "r", encoding="utf-8") as f:
+            old = json.load(f)
+    except:
+        pass
+
 now = datetime.utcnow() + timedelta(hours=3)
 upd = now.strftime("%H:%M | %Y-%m-%d")
 
-res = old.get("reserves", [["ئەمریکا",8133,8133,"2026-09"],["ئەڵمانیا",3349,3349,"2026-09"],["ئیتاڵیا",2452,2452,"2026-06"],["فەڕەنسا",2437,2437,"2026-06"],["چین",2410,2346,"2026-09"],["ڕووسیا",2264,2283,"2026-09"],["سویسرا",1040,1040,"2026-06"],["هیندستان",881,881,"2026-09"],["ژاپۆن",846,846,"2026-09"],["پۆڵەندا",673,632,"2026-09"],["تورکیا",532,531,"2026-09"],["سعودیە",323,323,"2026-06"],["عێراق",176,176,"2026-06"],["ئیمارات",74.51,73.52,"2026-06"]])
+res = old.get("reserves", [
+    ["ئەمریکا", 8133, 8133, "2026-09"], ["ئەڵمانیا", 3349, 3349, "2026-09"],
+    ["ئیتاڵیا", 2452, 2452, "2026-06"], ["فەڕەنسا", 2437, 2437, "2026-06"],
+    ["چین", 2410, 2346, "2026-09"], ["ڕووسیا", 2264, 2283, "2026-09"],
+    ["سویسرا", 1040, 1040, "2026-06"], ["هیندستان", 881, 881, "2026-09"],
+    ["ژاپۆن", 846, 846, "2026-09"], ["پۆڵەندا", 673, 632, "2026-09"],
+    ["تورکیا", 532, 531, "2026-09"], ["سعودیە", 323, 323, "2026-06"],
+    ["عێراق", 176, 176, "2026-06"], ["ئیمارات", 74.51, 73.52, "2026-06"]
+])
 
 rate = "4.00% - 4.25%"
 mr = re.search(r'(\d+\.\d+)\s*percent', get("https://tradingeconomics.com"))
@@ -25,19 +40,40 @@ def num(p, t, d):
     m = re.search(p, t)
     return float(m.group(1).replace(',', '')) if m else d
 
-ss = round(num(r'([\d,]+)\s*kg', get("https://metalcharts.org"), 1316700)/1000, 1)
-sg = round(num(r'([\d,]+)\s*kg', get("https://metalcharts.org"), 119860)/1000, 2)
-cs = round(num(r'hold\s*<strong>([\d.]+)\s*million', get("https://metalcharts.org"), 279.4)*31.1035, 1)
-cg = round(num(r'hold\s*<strong>([\d.]+)\s*million', get("https://metalcharts.org"), 21.7)*31.1035, 1)
+ss = round(num(r'([\d,]+)\s*kg', get("https://metalcharts.org"), 1316700) / 1000, 1)
+sg = round(num(r'([\d,]+)\s*kg', get("https://metalcharts.org"), 119860) / 1000, 2)
+cs = round(num(r'hold\s*<strong>([\d.]+)\s*million', get("https://metalcharts.org"), 279.4) * 31.1035, 1)
+cg = round(num(r'hold\s*<strong>([\d.]+)\s*million', get("https://metalcharts.org"), 21.7) * 31.1035, 1)
+
 lh = get("https://lbma.org.uk")
 lg = num(r'gold held in London vaults was\s*([\d,]+)\s*tonnes', lh, 9771.0)
 ls = num(r'were also\s*([\d,]+)\s*tonnes of silver', lh, 27992.0)
 
 td = now.strftime("%m-%d")
-hist = old.get("history", {"labels":["10-01","11-01","12-01","12-15","12-31",td],"shfe_g":[115.2,117.4,118.9,119.86,119.86,sg],"shfe_s":[1410.5,1385,1360.2,1342.5,1316.7,ss],"comex_g":[720.4,712,705.3,697.7,674.9,cg],"comex_s":[8450,8510.2,8590.5,8637.4,8690.3,cs],"lbma_g":[9580,9620,9693,9730,9771,lg],"lbma_s":[29400,29150,28887,28400,27992,ls],"res_labels":["2026-04","2026-05","2026-06","2026-07","2026-08","2026-09"],"res_buy":[68.5,82,94.2,75,98.4,106.99],"res_sell":[12,24.5,15,31.2,14,19]})
-hist["shfe_g"][-1]=sg; hist["shfe_s"][-1]=ss; hist["comex_g"][-1]=cg; hist["comex_s"][-1]=cs; hist["lbma_g"][-1]=lg; hist["lbma_s"][-1]=ls
+hist = old.get("history", {
+    "labels": ["10-01", "11-01", "12-01", "12-15", "12-31", td],
+    "shfe_g": [115.2, 117.4, 118.9, 119.86, 119.86, sg],
+    "shfe_s": [1410.5, 1385, 1360.2, 1342.5, 1316.7, ss],
+    "comex_g": [720.4, 712, 705.3, 697.7, 674.9, cg],
+    "comex_s": [8450, 8510.2, 8590.5, 8637.4, 8690.3, cs],
+    "lbma_g": [9580, 9620, 9693, 9730, 9771, lg],
+    "lbma_s": [29400, 29150, 28887, 28400, 27992, ls],
+    "res_labels": ["2026-04", "2026-05", "2026-06", "2026-07", "2026-08", "2026-09"],
+    "res_buy": [68.5, 82, 94.2, 75, 98.4, 106.99],
+    "res_sell": [12, 24.5, 15, 31.2, 14, 19]
+})
+hist["shfe_g"][-1] = sg; hist["shfe_s"][-1] = ss
+hist["comex_g"][-1] = cg; hist["comex_s"][-1] = cs
+hist["lbma_g"][-1] = lg; hist["lbma_s"][-1] = ls
 
-loc = old.get("local", {"erbil":"168,650","baghdad":"168,400","suli_sell":"168,650","suli_buy":"168,600","silver_sell":"1,397","silver_buy":"1,395","lira_sell":"773","lira_buy":"771","g22":"908,807","g21":"867,497","g18":"743,569","g14":"578,331","ounce_gold":"3,576.32"})
+loc = old.get("local", {
+    "erbil": "168,650", "baghdad": "168,400",
+    "suli_sell": "168,650", "suli_buy": "168,600",
+    "silver_sell": "1,397", "silver_buy": "1,395",
+    "lira_sell": "773", "lira_buy": "771",
+    "g22": "908,807", "g21": "867,497", "g18": "743,569", "g14": "578,331",
+    "ounce_gold": "3,576.32"
+})
 
 te = re.sub(r'<[^>]+>', ' ', get("https://t.me"))
 me = re.findall(r'هەولێر\s*([\d,]{6,7})', te)
@@ -59,7 +95,7 @@ m4 = re.findall(r'لیرە.*?[كک]ڕین\s*([\d,]{3,4})', ts, re.S)
 if m4: loc["lira_buy"] = m4[-1]
 
 bg = re.sub(r'<[^>]+>', ' ', get("https://bayargolds.com"))
-for k, key in [("22K Gold","g22"),("21K Gold","g21"),("18K Gold","g18"),("14K Gold","g14")]:
+for k, key in [("22K Gold", "g22"), ("21K Gold", "g21"), ("18K Gold", "g18"), ("14K Gold", "g14")]:
     mg = re.search(rf'{k}.*?([\d,]{{6,7}})', bg, re.S)
     if mg: loc[key] = mg.group(1)
 moz = re.search(r'ئۆنسە.*?([\d,]+\.\d{2})\s*دۆلار', bg, re.S)
@@ -69,10 +105,32 @@ gp = float(loc["ounce_gold"].replace(',', ''))
 sp = 42.27
 try:
     j = json.loads(get("https://coingecko.com"))
-    if not moz: gp = j.get("pax-gold",{}).get("usd", gp)
-    sp = j.get("kinesis-silver",{}).get("usd", sp)
+    if not moz: gp = j.get("pax-gold", {}).get("usd", gp)
+    sp = j.get("kinesis-silver", {}).get("usd", sp)
 except:
     pass
 
-out = {"updated":upd,"reserves":res,"rates":{"current":rate,"hike":"87.0%","hold":"12.0%","cut":"1.0%"},"vaults":{"shfe_g":sg,"shfe_g_prev":hist["shfe_g"][-2],"shfe_s":ss,"shfe_s_prev":hist["shfe_s"][-2],"comex_g":cg,"comex_g_prev":hist["comex_g"][-2],"comex_s":cs,"comex_s_prev":hist["comex_s"][-2],"lbma_g":lg,"lbma_g_prev":hist["lbma_g"][-2],"lbma_s":ls,"lbma_s_prev":hist["lbma_s"][-2]},"history":hist,"marketcap":{"gold_price":f"${gp:,.2f}","gold_cap":f"${(gp*6715455039)/1e12:.2f} تریلیۆن","silver_price":f"${sp:,.2f}","silver_cap":f"${(sp*56295957242)/1e12:.2f} تریلیۆن"},"local":loc}
-json.dump(out, open("data.json", "w", encoding="utf-8"), ensure_ascii=False, indent=2)
+out = {
+    "updated": upd,
+    "reserves": res,
+    "rates": {"current": rate, "hike": "87.0%", "hold": "12.0%", "cut": "1.0%"},
+    "vaults": {
+        "shfe_g": sg, "shfe_g_prev": hist["shfe_g"][-2],
+        "shfe_s": ss, "shfe_s_prev": hist["shfe_s"][-2],
+        "comex_g": cg, "comex_g_prev": hist["comex_g"][-2],
+        "comex_s": cs, "comex_s_prev": hist["comex_s"][-2],
+        "lbma_g": lg, "lbma_g_prev": hist["lbma_g"][-2],
+        "lbma_s": ls, "lbma_s_prev": hist["lbma_s"][-2]
+    },
+    "history": hist,
+    "marketcap": {
+        "gold_price": f"${gp:,.2f}",
+        "gold_cap": f"${(gp * 6715455039) / 1e12:.2f} تریلیۆن",
+        "silver_price": f"${sp:,.2f}",
+        "silver_cap": f"${(sp * 56295957242) / 1e12:.2f} تریلیۆن"
+    },
+    "local": loc
+}
+
+with open("data.json", "w", encoding="utf-8") as f:
+    json.dump(out, f, ensure_ascii=False, indent=2)
