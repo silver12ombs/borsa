@@ -19,7 +19,7 @@ td{padding:9px 6px;text-align:right;border-bottom:1px solid #334155;font-size:.8
 .rate-box{background:linear-gradient(135deg,#1e293b,#0f172a);border:1px solid #fbbf24;text-align:center;padding:14px;border-radius:10px;margin-bottom:12px}
 .v-title{font-size:.98rem;font-weight:bold;color:#fbbf24;margin-bottom:10px;padding-bottom:6px;border-bottom:1px solid #334155;display:flex;justify-content:space-between;align-items:center}
 .v-row{display:flex;justify-content:space-between;align-items:center;padding:9px 10px;background:#0f172a;border-radius:8px;margin-bottom:8px;gap:6px;flex-wrap:wrap}
-.badge{background:rgba(16,185,129,.15);color:#10b981;border:1px solid #10b981;padding:3px 8px;border-radius:12px;font-size:.72rem}
+.badge{background:rgba(16,185,129,.15);color:#10b981;border:1px solid #10b981;padding:3px 8px;border-radius:12px;font-size:.72rem;direction:ltr}
 .sum-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
 .sum-box{background:#0f172a;padding:10px;border-radius:8px;border:1px solid #334155;text-align:center}
 .bar-wrap{margin-bottom:8px}
@@ -40,7 +40,7 @@ nav button.a{color:#fbbf24;font-weight:bold;background:rgba(251,191,36,.1)}
 </head>
 <body>
 <div id="s1" class="s a">
-<h2><span>🏛️ یەدەگی زێڕ</span><span class="badge">● ئۆتۆماتیکی</span></h2>
+<h2><span>🏛️ یەدەگی زێڕ</span><span class="badge upd">● زیندوو</span></h2>
 <div class="c" style="padding:0"><table><thead><tr><th>وڵات</th><th>پێشتر</th><th>نوێ</th><th>گۆڕانکاری</th><th>بەروار</th></tr></thead><tbody id="tb"></tbody></table></div>
 <h3>📊 پوختە و چاڕتی مێژوویی کڕین و فرۆشتن:</h3>
 <div class="c">
@@ -56,7 +56,7 @@ nav button.a{color:#fbbf24;font-weight:bold;background:rgba(251,191,36,.1)}
 </div>
 
 <div id="s2" class="s">
-<h2><span>📊 ڕێژەی سوو</span><span class="badge">● ئۆتۆماتیکی</span></h2>
+<h2><span>📊 ڕێژەی سوو</span><span class="badge upd">● زیندوو</span></h2>
 <div class="rate-box"><div style="font-size:.82rem;color:#94a3b8">ڕێژەی سووی ئێستای فیدراڵی ئەمریکا</div><div id="curRate" style="font-size:1.5rem;font-weight:bold;color:#fbbf24;direction:ltr">4.00% - 4.25%</div></div>
 <div class="c">زیادکردن (+25): <b id="rHike" class="up">87.0%</b></div>
 <div class="c">جێگیرکردن: <b id="rHold" style="color:#fbbf24">12.0%</b></div>
@@ -73,16 +73,16 @@ nav button.a{color:#fbbf24;font-weight:bold;background:rgba(251,191,36,.1)}
 </tbody></table></div>
 </div>
 
-<div id="s3" class="s"><h2><span>🏦 کۆگا و ئامار</span><span class="badge">● چاڕتی زیندوو</span></h2><div id="vCont"></div></div>
+<div id="s3" class="s"><h2><span>🏦 کۆگا و ئامار</span><span class="badge upd">● زیندوو</span></h2><div id="vCont"></div></div>
 
 <div id="s4" class="s">
-<h2><span>💎 مارکێت کەپ</span><span class="badge">● زیندوو</span></h2>
+<h2><span>💎 مارکێت کەپ</span><span class="badge upd">● زیندوو</span></h2>
 <div class="c" style="border-color:#fbbf24"><div class="v-title">🥇 زێڕ (پلەی ٥)</div><div class="v-row"><span>نرخی ئۆنسە</span><b id="gPrice" style="color:#fbbf24">$3,576.32</b></div><div class="v-row"><span>مارکێت کەپ</span><b id="gCap" style="color:#10b981">$24.02 تریلیۆن</b></div></div>
 <div class="c" style="border-color:#cbd5e1"><div class="v-title" style="color:#cbd5e1">🥈 زیو (پلەی ٢٠)</div><div class="v-row"><span>نرخی ئۆنسە</span><b id="sPrice" style="color:#cbd5e1">$42.27</b></div><div class="v-row"><span>مارکێت کەپ</span><b id="sCap" style="color:#10b981">$2.38 تریلیۆن</b></div></div>
 </div>
 
 <div id="s5" class="s">
-<h2><span>💵 بازاڕی ناوخۆ</span><span class="badge">● زیندوو</span></h2>
+<h2><span>💵 بازاڕی ناوخۆ</span><span class="badge upd">● زیندوو</span></h2>
 <div class="c" style="border-color:#fbbf24">
 <div class="v-title">🥇 نرخی زێڕی سەندیکا و ئۆنسە (بەیار گۆڵد)</div>
 <div class="v-row"><span>🌐 ئۆنسەی زێڕ</span><b id="locOunce" style="color:#10b981;font-size:1.05rem">3,576.32 $</b></div>
@@ -198,6 +198,9 @@ try{
 const r=await fetch('./data.json?t='+Date.now());
 if(!r.ok)return;
 const j=await r.json();
+if(j.updated){
+document.querySelectorAll('.upd').forEach(el=>el.innerText='● '+j.updated);
+}
 if(j.history)gh=j.history;
 if(j.reserves)renRes(j.reserves);
 if(j.rates){
@@ -231,6 +234,7 @@ if(j.local.g14)document.getElementById('locG14').innerText=j.local.g14+' دین�
 }catch(e){}
 }
 load();
+setInterval(load, 60000);
 function t(id,b){
 document.querySelectorAll('.s').forEach(x=>x.classList.remove('a'));
 document.querySelectorAll('nav button').forEach(x=>x.classList.remove('a'));
