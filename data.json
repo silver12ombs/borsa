@@ -1,5 +1,5 @@
 {
-  "updated": "2027-01-01 08:03",
+  "updated": "2027-01-01 09:42",
   "reserves": [
     [
       "ئەمریکا",
@@ -193,5 +193,15 @@
     "gold_cap": "$23.73 تریلیۆن",
     "silver_price": "$40.57",
     "silver_cap": "$2.28 تریلیۆن"
+  },
+  "local": {
+    "erbil": "168,650",
+    "baghdad": "168,400",
+    "suli_sell": "168,650",
+    "suli_buy": "168,600",
+    "silver_sell": "1,397",
+    "silver_buy": "1,395",
+    "lira_sell": "773",
+    "lira_buy": "771"
   }
 }
