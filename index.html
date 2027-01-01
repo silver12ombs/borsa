@@ -12,15 +12,21 @@ h3{color:#cbd5e1;font-size:.92rem;margin:14px 0 8px}
 table{width:100%;border-collapse:collapse;white-space:nowrap}
 th{background:#0f172a;color:#94a3b8;font-size:.78rem;padding:9px 6px;text-align:right;border-bottom:1px solid #334155}
 td{padding:9px 6px;text-align:right;border-bottom:1px solid #334155;font-size:.83rem}
-.up{color:#10b981;font-weight:bold;font-size:.8rem}
-.dn{color:#ef4444;font-weight:bold;font-size:.8rem}
+.up{color:#10b981;font-weight:bold;font-size:.78rem}
+.dn{color:#ef4444;font-weight:bold;font-size:.78rem}
 .eq{color:#94a3b8;font-size:.78rem}
 .dt{color:#94a3b8;font-size:.76rem}
 .rate-box{background:linear-gradient(135deg,#1e293b,#0f172a);border:1px solid #fbbf24;text-align:center;padding:14px;border-radius:10px;margin-bottom:12px}
-.v-title{font-size:.98rem;font-weight:bold;color:#fbbf24;margin-bottom:10px;padding-bottom:6px;border-bottom:1px solid #334155}
-.v-row{display:flex;justify-content:space-between;align-items:center;padding:9px 10px;background:#0f172a;border-radius:8px;margin-bottom:8px}
-.v-row:last-child{margin-bottom:0}
+.v-title{font-size:.98rem;font-weight:bold;color:#fbbf24;margin-bottom:10px;padding-bottom:6px;border-bottom:1px solid #334155;display:flex;justify-content:space-between;align-items:center}
+.v-row{display:flex;justify-content:space-between;align-items:center;padding:9px 10px;background:#0f172a;border-radius:8px;margin-bottom:8px;gap:6px;flex-wrap:wrap}
 .badge{background:rgba(16,185,129,.15);color:#10b981;border:1px solid #10b981;padding:3px 8px;border-radius:12px;font-size:.72rem}
+.sum-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.sum-box{background:#0f172a;padding:10px;border-radius:8px;border:1px solid #334155;text-align:center}
+.bar-wrap{margin-bottom:8px}
+.bar-lbl{display:flex;justify-content:space-between;font-size:.78rem;margin-bottom:4px;color:#cbd5e1}
+.bar-bg{width:100%;height:10px;background:#0f172a;border-radius:6px;overflow:hidden}
+.bar-fill{height:100%;border-radius:6px;transition:width .5s}
+.v-chart{background:rgba(15,23,42,.6);padding:10px;border-radius:8px;border:1px solid #334155;margin-top:8px}
 nav{position:fixed;bottom:0;left:0;right:0;background:#1e293b;display:flex;border-top:1px solid #334155}
 nav button{flex:1;background:none;border:none;color:#94a3b8;padding:12px 4px;font-size:.8rem}
 nav button.a{color:#fbbf24;font-weight:bold;background:rgba(251,191,36,.1)}
@@ -29,22 +35,45 @@ nav button.a{color:#fbbf24;font-weight:bold;background:rgba(251,191,36,.1)}
 <body>
 
 <div id="s1" class="s a">
-<h2><span>🏛️ یەدەگی زێڕ - لیستی وڵاتان</span><span class="badge" id="updTime">ئۆتۆماتیکی</span></h2>
+<h2><span>🏛️ یەدەگی زێڕ - لیستی وڵاتان</span><span class="badge">● ئۆتۆماتیکی</span></h2>
 <div class="c" style="padding:0"><table>
-<thead><tr><th>وڵات</th><th>کۆتا</th><th>پێشوو</th><th>گۆڕانکاری</th><th>بەروار</th></tr></thead>
+<thead><tr><th>وڵات</th><th>پێشتر</th><th>نوێ</th><th>گۆڕانکاری</th><th>بەروار</th></tr></thead>
 <tbody id="tb"></tbody>
-</table></div></div>
+</table></div>
 
+<h3>📊 پوختە و چاڕتی کڕین و فرۆشتنی بانکی ناوەندییەکان:</h3>
+<div class="c">
+<div class="sum-grid">
+<div class="sum-box" style="border-color:#10b981">
+<div style="font-size:.75rem;color:#94a3b8">کۆی کڕدراو (زیادبوون)</div>
+<div id="totBuy" style="font-size:1.1rem;font-weight:bold;color:#10b981;margin-top:3px">+0 تەن</div>
+</div>
+<div class="sum-box" style="border-color:#ef4444">
+<div style="font-size:.75rem;color:#94a3b8">کۆی فرۆشراو (کەمبوون)</div>
+<div id="totSell" style="font-size:1.1rem;font-weight:bold;color:#ef4444;margin-top:3px">-0 تەن</div>
+</div>
+</div>
+<div class="bar-wrap">
+<div class="bar-lbl"><span>🟢 ڕێژەی کڕین (Buying)</span><b id="buyPct" class="up">0%</b></div>
+<div class="bar-bg"><div id="buyBar" class="bar-fill" style="width:0%;background:#10b981"></div></div>
+</div>
+<div class="bar-wrap" style="margin-bottom:0">
+<div class="bar-lbl"><span>🔴 ڕێژەی فرۆشتن (Selling)</span><b id="sellPct" class="dn">0%</b></div>
+<div class="bar-bg"><div id="sellBar" class="bar-fill" style="width:0%;background:#ef4444"></div></div>
+</div>
+<div id="netStatus" style="margin-top:10px;padding-top:8px;border-top:1px solid #334155;font-size:.82rem;text-align:center;color:#fbbf24"></div>
+</div>
+</div>
 <div id="s2" class="s">
-<h2>📊 ڕێژەی سوو</h2>
+<h2><span>📊 ڕێژەی سوو</span><span class="badge">● ئۆتۆماتیکی</span></h2>
 <div class="rate-box">
 <div style="font-size:.82rem;color:#94a3b8;margin-bottom:4px">ڕێژەی سووی ئێستای بانکی فیدراڵی ئەمریکا</div>
-<div style="font-size:1.5rem;font-weight:bold;color:#fbbf24;direction:ltr">4.00% - 4.25%</div>
+<div id="curRate" style="font-size:1.5rem;font-weight:bold;color:#fbbf24;direction:ltr">4.00% - 4.25%</div>
 </div>
 <h3>پێشبینی کۆبوونەوەی داهاتوو:</h3>
-<div class="c">زیادکردن (+25 خاڵ): <b class="up">87.0%</b></div>
-<div class="c">جێگیرکردن: <b style="color:#fbbf24">12.0%</b></div>
-<div class="c">کەمکردنەوە (-25 خاڵ): <b class="dn">1.0%</b></div>
+<div class="c">زیادکردن (+25 خاڵ): <b id="rHike" class="up">87.0%</b></div>
+<div class="c">جێگیرکردن: <b id="rHold" style="color:#fbbf24">12.0%</b></div>
+<div class="c">کەمکردنەوە (-25 خاڵ): <b id="rCut" class="dn">1.0%</b></div>
 <h3>📅 خشتەی کۆبوونەوەکانی ٢٠٢٧ (بە کاتی هەولێر/بەغدا):</h3>
 <div class="c" style="padding:0"><table>
 <thead><tr><th>بەروار</th><th>کاتژمێر</th><th>تێبینی</th></tr></thead>
@@ -60,22 +89,8 @@ nav button.a{color:#fbbf24;font-weight:bold;background:rgba(251,191,36,.1)}
 </div>
 
 <div id="s3" class="s">
-<h2>🏦 کۆگا و ئامار</h2>
-<div class="c">
-<div class="v-title">🇨🇳 کۆگای شەنگەهای (SHFE)</div>
-<div class="v-row"><span>🥇 کۆگای زێڕ</span><b id="shfeG" style="color:#fbbf24">119.86 تەن</b><span class="eq">جێگیرە</span></div>
-<div class="v-row"><span>🥈 کۆگای زیو</span><b id="shfeS" style="color:#cbd5e1">1,316.7 تەن</b><span class="dn">کەمی کردووە</span></div>
-</div>
-<div class="c">
-<div class="v-title">🇺🇸 کۆگای کۆمێکس (COMEX)</div>
-<div class="v-row"><span>🥇 کۆگای زێڕ</span><b id="comexG" style="color:#fbbf24">674.9 تەن</b><span class="dn">کەمی کردووە</span></div>
-<div class="v-row"><span>🥈 کۆگای زیو</span><b id="comexS" style="color:#cbd5e1">8,690.3 تەن</b><span class="up">زیادی کردووە</span></div>
-</div>
-<div class="c">
-<div class="v-title">🇬🇧 کۆگای لەندەن (LBMA)</div>
-<div class="v-row"><span>🥇 کۆگای زێڕ</span><b id="lbmaG" style="color:#fbbf24">9,771 تەن</b><span class="up">زیادی کردووە</span></div>
-<div class="v-row"><span>🥈 کۆگای زیو</span><b id="lbmaS" style="color:#cbd5e1">27,992 تەن</b><span class="dn">کەمی کردووە</span></div>
-</div>
+<h2><span>🏦 کۆگا و ئامار</span><span class="badge">● ئۆتۆماتیکی</span></h2>
+<div id="vaultsContainer"></div>
 </div>
 
 <div id="s4" class="s">
@@ -100,7 +115,7 @@ nav button.a{color:#fbbf24;font-weight:bold;background:rgba(251,191,36,.1)}
 </nav>
 
 <script>
-const d=[
+const fallback=[
 ["ئەمریکا",8133,8133,"2026-09"],["ئەڵمانیا",3349,3349,"2026-09"],["ئیتاڵیا",2452,2452,"2026-06"],
 ["فەڕەنسا",2437,2437,"2026-06"],["چین",2410,2346,"2026-09"],["ڕووسیا",2264,2283,"2026-09"],
 ["سویسرا",1040,1040,"2026-06"],["هیندستان",881,881,"2026-09"],["ژاپۆن",846,846,"2026-09"],
@@ -110,30 +125,87 @@ const d=[
 ["میسر",130,130,"2026-09"],["قەتەر",116,115,"2026-06"],["ئوردن",79.8,78.72,"2026-09"],
 ["کوەیت",78.98,78.98,"2026-06"],["ئیمارات",74.51,73.52,"2026-06"]
 ];
-document.getElementById("tb").innerHTML=d.map(r=>{
-let diff=+(r[1]-r[2]).toFixed(2);
-let st=diff>0?`<span class="up">+${diff} تەن</span>`:diff<0?`<span class="dn">${diff} تەن</span>`:`<span class="eq">جێگیر</span>`;
-return `<tr><td><b>${r[0]}</b></td><td style="color:#fbbf24"><b>${r[1].toLocaleString()}</b></td><td>${r[2].toLocaleString()}</td><td>${st}</td><td class="dt">${r[3]}</td></tr>`;
-}).join("");
 
-async function loadData(){
+function renderReserves(list){
+    let totalBuy = 0, totalSell = 0;
+    document.getElementById("tb").innerHTML=list.map(r=>{
+        let diff = +(r[1]-r[2]).toFixed(2);
+        if(diff > 0) totalBuy += diff;
+        if(diff < 0) totalSell += Math.abs(diff);
+        let st = diff>0 ? `<span class="up">+${diff} تەن</span>` : diff<0 ? `<span class="dn">${diff} تەن</span>` : `<span class="eq">جێگیر</span>`;
+        return `<tr><td><b>${r[0]}</b></td><td>${r[2].toLocaleString()}</td><td style="color:#fbbf24"><b>${r[1].toLocaleString()}</b></td><td>${st}</td><td class="dt">${r[3]}</td></tr>`;
+    }).join("");
+
+    totalBuy = +totalBuy.toFixed(2); totalSell = +totalSell.toFixed(2);
+    let totalVol = totalBuy + totalSell;
+    let buyPct = totalVol > 0 ? Math.round((totalBuy / totalVol) * 100) : 0;
+    let sellPct = totalVol > 0 ? 100 - buyPct : 0;
+    let net = +(totalBuy - totalSell).toFixed(2);
+
+    document.getElementById('totBuy').innerText = `+${totalBuy} تەن`;
+    document.getElementById('totSell').innerText = `-${totalSell} تەن`;
+    document.getElementById('buyPct').innerText = `${buyPct}%`;
+    document.getElementById('sellPct').innerText = `${sellPct}%`;
+    document.getElementById('buyBar').style.width = `${buyPct}%`;
+    document.getElementById('sellBar').style.width = `${sellPct}%`;
+    document.getElementById('netStatus').innerHTML = net >= 0 
+        ? `پوختەی گشتی: <b class="up">+${net} تەن کڕینی زیاتر</b> لە فرۆشتن` 
+        : `پوختەی گشتی: <b class="dn">${net} تەن فرۆشتنی زیاتر</b> لە کڕین`;
+}
+renderReserves(fallback);
+
+const vaultsData = [
+    { name: "🇨🇳 کۆگای شەنگەهای (SHFE)", gCur: 119.86, gPrev: 119.86, sCur: 1316.7, sPrev: 1342.5 },
+    { name: "🇺🇸 کۆگای کۆمێکس (COMEX)", gCur: 674.9, gPrev: 697.7, sCur: 8690.3, sPrev: 8637.4 },
+    { name: "🇬🇧 کۆگای لەندەن (LBMA)", gCur: 9771.0, gPrev: 9693.5, sCur: 27992.0, sPrev: 28887.5 }
+];
+
+function renderVaults(vList){
+    document.getElementById('vaultsContainer').innerHTML = vList.map(v => {
+        const gDiff = +(v.gCur - v.gPrev).toFixed(2);
+        const gPct = v.gPrev ? +((gDiff / v.gPrev) * 100).toFixed(2) : 0;
+        const gStatus = gDiff > 0 ? `<span class="up">زیادی کردووە (+${gDiff} تەن | +${gPct}%)</span>` : gDiff < 0 ? `<span class="dn">کەمی کردووە (${gDiff} تەن | ${gPct}%)</span>` : `<span class="eq">جێگیرە (0 تەن | 0%)</span>`;
+        const sDiff = +(v.sCur - v.sPrev).toFixed(2);
+        const sPct = v.sPrev ? +((sDiff / v.sPrev) * 100).toFixed(2) : 0;
+        const sStatus = sDiff > 0 ? `<span class="up">زیادی کردووە (+${sDiff} تەن | +${sPct}%)</span>` : sDiff < 0 ? `<span class="dn">کەمی کردووە (${sDiff} تەن | ${sPct}%)</span>` : `<span class="eq">جێگیرە (0 تەن | 0%)</span>`;
+        const total = v.gCur + v.sCur;
+        const gShare = total > 0 ? Math.max(4, Math.round((v.gCur / total) * 100)) : 50;
+        const sShare = 100 - gShare;
+
+        return `<div class="c"><div class="v-title">${v.name}</div><div class="v-row"><span>🥇 کۆگای زێڕ</span><b style="color:#fbbf24">${v.gCur.toLocaleString()} تەن</b>${gStatus}</div><div class="v-row"><span>🥈 کۆگای زیو</span><b style="color:#cbd5e1">${v.sCur.toLocaleString()} تەن</b>${sStatus}</div><div class="v-chart"><div style="font-size:.76rem;color:#94a3b8;margin-bottom:8px">📊 چاڕتی ڕێژەی زێڕ و زیو لەم کۆگایەدا:</div><div class="bar-wrap"><div class="bar-lbl"><span>🥇 زێڕ (${v.gCur.toLocaleString()} تەن)</span><b style="color:#fbbf24">${gShare}%</b></div><div class="bar-bg"><div class="bar-fill" style="width:${gShare}%;background:#fbbf24"></div></div></div><div class="bar-wrap" style="margin-bottom:0"><div class="bar-lbl"><span>🥈 زیو (${v.sCur.toLocaleString()} تەن)</span><b style="color:#cbd5e1">${sShare}%</b></div><div class="bar-bg"><div class="bar-fill" style="width:${sShare}%;background:#cbd5e1"></div></div></div></div></div>`;
+    }).join('');
+}
+renderVaults(vaultsData);
+
+async function loadAll(){
     try{
         const r = await fetch('./data.json?t=' + Date.now());
         if(!r.ok) return;
         const j = await r.json();
-        document.getElementById('gPrice').innerText = '$' + j.marketcap.gold_price.toLocaleString();
-        document.getElementById('gCap').innerText = '$' + j.marketcap.gold_cap_t + ' تریلیۆن';
-        document.getElementById('sPrice').innerText = '$' + j.marketcap.silver_price.toLocaleString();
-        document.getElementById('sCap').innerText = '$' + j.marketcap.silver_cap_t + ' تریلیۆن';
-        document.getElementById('shfeG').innerText = j.vaults.shfe_gold;
-        document.getElementById('shfeS').innerText = j.vaults.shfe_silver;
-        document.getElementById('comexG').innerText = j.vaults.comex_gold;
-        document.getElementById('comexS').innerText = j.vaults.comex_silver;
-        document.getElementById('lbmaG').innerText = j.vaults.lbma_gold;
-        document.getElementById('lbmaS').innerText = j.vaults.lbma_silver;
+        if(j.reserves) renderReserves(j.reserves);
+        if(j.rates){
+            document.getElementById('curRate').innerText = j.rates.current;
+            document.getElementById('rHike').innerText = j.rates.hike;
+            document.getElementById('rHold').innerText = j.rates.hold;
+            document.getElementById('rCut').innerText = j.rates.cut;
+        }
+        if(j.vaults){
+            const parseT = (str) => parseFloat(String(str).replace(/[^\d.-]/g, '')) || 0;
+            renderVaults([
+                { name: "🇨🇳 کۆگای شەنگەهای (SHFE)", gCur: parseT(j.vaults.shfe_g), gPrev: 119.86, sCur: parseT(j.vaults.shfe_s), sPrev: 1342.5 },
+                { name: "🇺🇸 کۆگای کۆمێکس (COMEX)", gCur: parseT(j.vaults.comex_g), gPrev: 697.7, sCur: parseT(j.vaults.comex_s), sPrev: 8637.4 },
+                { name: "🇬🇧 کۆگای لەندەن (LBMA)", gCur: parseT(j.vaults.lbma_g), gPrev: 9693.5, sCur: parseT(j.vaults.lbma_s), sPrev: 28887.5 }
+            ]);
+        }
+        if(j.marketcap){
+            document.getElementById('gPrice').innerText = j.marketcap.gold_price;
+            document.getElementById('gCap').innerText = j.marketcap.gold_cap;
+            document.getElementById('sPrice').innerText = j.marketcap.silver_price;
+            document.getElementById('sCap').innerText = j.marketcap.silver_cap;
+        }
     }catch(e){}
 }
-loadData();
+loadAll();
 function t(id,b){document.querySelectorAll('.s').forEach(x=>x.classList.remove('a'));document.querySelectorAll('button').forEach(x=>x.classList.remove('a'));document.getElementById(id).classList.add('a');b.classList.add('a')}
 </script>
 </body></html>
