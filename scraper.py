@@ -48,7 +48,6 @@ cg = round(num(r'hold\s*<strong>([\d.]+)\s*million', get("https://metalcharts.or
 lh = get("https://lbma.org.uk")
 lg = num(r'gold held in London vaults was\s*([\d,]+)\s*tonnes', lh, 9771.0)
 ls = num(r'were also\s*([\d,]+)\s*tonnes of silver', lh, 27992.0)
-
 td = now.strftime("%m-%d")
 hist = old.get("history", {
     "labels": ["10-01", "11-01", "12-01", "12-15", "12-31", td],
@@ -62,9 +61,12 @@ hist = old.get("history", {
     "res_buy": [68.5, 82, 94.2, 75, 98.4, 106.99],
     "res_sell": [12, 24.5, 15, 31.2, 14, 19]
 })
-hist["shfe_g"][-1] = sg; hist["shfe_s"][-1] = ss
-hist["comex_g"][-1] = cg; hist["comex_s"][-1] = cs
-hist["lbma_g"][-1] = lg; hist["lbma_s"][-1] = ls
+hist["shfe_g"][-1] = sg
+hist["shfe_s"][-1] = ss
+hist["comex_g"][-1] = cg
+hist["comex_s"][-1] = cs
+hist["lbma_g"][-1] = lg
+hist["lbma_s"][-1] = ls
 
 loc = {
     "erbil": "168,650", "baghdad": "168,400",
@@ -79,42 +81,53 @@ if "local" in old and isinstance(old["local"], dict):
 
 te = re.sub(r'<[^>]+>', ' ', get("https://t.me"))
 me = re.findall(r'هەولێر\s*([\d,]{6,7})', te)
-if me: loc["erbil"] = me[-1]
+if me:
+    loc["erbil"] = me[-1]
 mb = re.findall(r'بغداد\s*([\d,]{6,7})', te)
-if mb: loc["baghdad"] = mb[-1]
+if mb:
+    loc["baghdad"] = mb[-1]
 
 ts = re.sub(r'<[^>]+>', ' ', get("https://t.me"))
 ms = re.findall(r'([\d,]{6,7})\s*ع[ـ\s]*رض\s*([\d,]{6,7})\s*طل[ـ\s]*ب\s*پێنجی', ts)
-if ms: loc["suli_sell"], loc["suli_buy"] = ms[-1][0], ms[-1][1]
+if ms:
+    loc["suli_sell"], loc["suli_buy"] = ms[-1][0], ms[-1][1]
 
 m1 = re.findall(r'زیو.*?فرۆشتن\s*([\d,]{3,5})', ts, re.S)
-if m1: loc["silver_sell"] = m1[-1]
+if m1:
+    loc["silver_sell"] = m1[-1]
 m2 = re.findall(r'زیو.*?[كک]ڕین\s*([\d,]{3,5})', ts, re.S)
-if m2: loc["silver_buy"] = m2[-1]
+if m2:
+    loc["silver_buy"] = m2[-1]
 m3 = re.findall(r'لیرە.*?فرۆشتن\s*([\d,]{3,4})', ts, re.S)
-if m3: loc["lira_sell"] = m3[-1]
+if m3:
+    loc["lira_sell"] = m3[-1]
 m4 = re.findall(r'لیرە.*?[كک]ڕین\s*([\d,]{3,4})', ts, re.S)
-if m4: loc["lira_buy"] = m4[-1]
+if m4:
+    loc["lira_buy"] = m4[-1]
 
 bg = get("https://bayargolds.com")
 all_nums = re.findall(r'\b([5-9]\d{2},\d{3})\b', bg)
-unique_nums = []
-for n in all_nums:
-    if n not in unique_nums:
-        unique_nums.append(n)
+unique_nums = sorted(list(set([n for n in all_nums if 500000 <= int(n.replace(',', '')) <= 999999])), key=lambda x: int(x.replace(',', '')), reverse=True)
 
-valid_gold = sorted([n for n in unique_nums if 500000 <= int(n.replace(',', '')) <= 999999], key=lambda x: int(x.replace(',', '')), reverse=True)
-if len(valid_gold) >= 4:
-    loc["g22"], loc["g21"], loc["g18"], loc["g14"] = valid_gold[0], valid_gold[1], valid_gold[2], valid_gold[3]
+if len(unique_nums) >= 4:
+    loc["g22"], loc["g21"], loc["g18"], loc["g14"] = unique_nums[0], unique_nums[1], unique_nums[2], unique_nums[3]
+elif len(unique_nums) >= 1:
+    base21 = int(unique_nums[0].replace(',', ''))
+    loc["g22"] = f"{round(base21 * (22/21)):,}"
+    loc["g21"] = f"{base21:,}"
+    loc["g18"] = f"{round(base21 * (18/21)):,}"
+    loc["g14"] = f"{round(base21 * (14/21)):,}"
 
 moz = re.search(r'\b([2-5],\d{3}\.\d{2})\b', bg)
-if moz: loc["ounce_gold"] = moz.group(1)
+if moz:
+    loc["ounce_gold"] = moz.group(1)
 
 gp = float(loc.get("ounce_gold", "3,576.32").replace(',', ''))
 sp = 42.27
 try:
     j = json.loads(get("https://coingecko.com"))
-    if not moz: gp = j.get("pax-gold", {}).get("usd", gp)
+    if not moz:
+        gp = j.get("pax-gold", {}).get("usd", gp)
     sp = j.get("kinesis-silver", {}).get("usd", sp)
 except:
     pass
