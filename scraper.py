@@ -68,14 +68,16 @@ hist["comex_s"][-1] = cs
 hist["lbma_g"][-1] = lg
 hist["lbma_s"][-1] = ls
 
-loc = old.get("local", {
+loc = {
     "erbil": "168,650", "baghdad": "168,400",
     "suli_sell": "168,650", "suli_buy": "168,600",
     "silver_sell": "1,397", "silver_buy": "1,395",
     "lira_sell": "773", "lira_buy": "771",
     "g22": "908,807", "g21": "867,497", "g18": "743,569", "g14": "578,331",
     "ounce_gold": "3,576.32"
-})
+}
+if "local" in old and isinstance(old["local"], dict):
+    loc.update(old["local"])
 
 te = re.sub(r'<[^>]+>', ' ', get("https://t.me"))
 me = re.findall(r'هەولێر\s*([\d,]{6,7})', te)
@@ -112,7 +114,7 @@ moz = re.search(r'ئۆنسە.*?([\d,]+\.\d{2})\s*دۆلار', bg, re.S)
 if moz:
     loc["ounce_gold"] = moz.group(1)
 
-gp = float(loc["ounce_gold"].replace(',', ''))
+gp = float(loc.get("ounce_gold", "3,576.32").replace(',', ''))
 sp = 42.27
 try:
     j = json.loads(get("https://coingecko.com"))
