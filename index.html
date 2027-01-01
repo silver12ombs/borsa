@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>بۆرسە</title>
+<script src="https://jsdelivr.net"></script>
 <style>
 body{background:#0f172a;color:#f8fafc;font-family:sans-serif;margin:0;padding:12px 10px 75px}
 h2{color:#fbbf24;font-size:1.05rem;margin:0 0 12px;display:flex;justify-content:space-between;align-items:center}
@@ -26,14 +27,18 @@ td{padding:9px 6px;text-align:right;border-bottom:1px solid #334155;font-size:.8
 .bar-lbl{display:flex;justify-content:space-between;font-size:.78rem;margin-bottom:4px;color:#cbd5e1}
 .bar-bg{width:100%;height:10px;background:#0f172a;border-radius:6px;overflow:hidden}
 .bar-fill{height:100%;border-radius:6px;transition:width .5s}
-.v-chart{background:rgba(15,23,42,.6);padding:10px;border-radius:8px;border:1px solid #334155;margin-top:8px}
-nav{position:fixed;bottom:0;left:0;right:0;background:#1e293b;display:flex;border-top:1px solid #334155}
+.chart-box{background:#0f172a;padding:10px;border-radius:8px;border:1px solid #334155;margin-top:10px}
+.chart-tabs{display:flex;gap:6px;margin-bottom:8px}
+.chart-tabs button{flex:1;padding:6px;border-radius:6px;border:1px solid #334155;background:#1e293b;color:#94a3b8;font-size:.78rem;cursor:pointer}
+.chart-tabs button.active-g{background:rgba(251,191,36,.15);color:#fbbf24;border-color:#fbbf24;font-weight:bold}
+.chart-tabs button.active-s{background:rgba(203,213,225,.15);color:#f8fafc;border-color:#cbd5e1;font-weight:bold}
+canvas{max-height:175px;width:100%!important}
+nav{position:fixed;bottom:0;left:0;right:0;background:#1e293b;display:flex;border-top:1px solid #334155;z-index:99}
 nav button{flex:1;background:none;border:none;color:#94a3b8;padding:12px 4px;font-size:.8rem}
 nav button.a{color:#fbbf24;font-weight:bold;background:rgba(251,191,36,.1)}
 </style>
 </head>
 <body>
-
 <div id="s1" class="s a">
 <h2><span>🏛️ یەدەگی زێڕ - لیستی وڵاتان</span><span class="badge">● ئۆتۆماتیکی</span></h2>
 <div class="c" style="padding:0"><table>
@@ -41,35 +46,28 @@ nav button.a{color:#fbbf24;font-weight:bold;background:rgba(251,191,36,.1)}
 <tbody id="tb"></tbody>
 </table></div>
 
-<h3>📊 پوختە و چاڕتی کڕین و فرۆشتنی بانکی ناوەندییەکان:</h3>
+<h3>📊 پوختە و چاڕتی مێژوویی کڕین و فرۆشتن:</h3>
 <div class="c">
 <div class="sum-grid">
-<div class="sum-box" style="border-color:#10b981">
-<div style="font-size:.75rem;color:#94a3b8">کۆی کڕدراو (زیادبوون)</div>
-<div id="totBuy" style="font-size:1.1rem;font-weight:bold;color:#10b981;margin-top:3px">+0 تەن</div>
+<div class="sum-box" style="border-color:#10b981"><div style="font-size:.75rem;color:#94a3b8">کۆی کڕدراو (زیادبوون)</div><div id="totBuy" style="font-size:1.1rem;font-weight:bold;color:#10b981;margin-top:3px">+0 تەن</div></div>
+<div class="sum-box" style="border-color:#ef4444"><div style="font-size:.75rem;color:#94a3b8">کۆی فرۆشراو (کەمبوون)</div><div id="totSell" style="font-size:1.1rem;font-weight:bold;color:#ef4444;margin-top:3px">-0 تەن</div></div>
 </div>
-<div class="sum-box" style="border-color:#ef4444">
-<div style="font-size:.75rem;color:#94a3b8">کۆی فرۆشراو (کەمبوون)</div>
-<div id="totSell" style="font-size:1.1rem;font-weight:bold;color:#ef4444;margin-top:3px">-0 تەن</div>
+<div class="bar-wrap"><div class="bar-lbl"><span>🟢 ڕێژەی کڕین (Buying)</span><b id="buyPct" class="up">0%</b></div><div class="bar-bg"><div id="buyBar" class="bar-fill" style="width:0%;background:#10b981"></div></div></div>
+<div class="bar-wrap"><div class="bar-lbl"><span>🔴 ڕێژەی فرۆشتن (Selling)</span><b id="sellPct" class="dn">0%</b></div><div class="bar-bg"><div id="sellBar" class="bar-fill" style="width:0%;background:#ef4444"></div></div></div>
+<div id="netStatus" style="margin-top:8px;padding-bottom:8px;border-bottom:1px solid #334155;font-size:.82rem;text-align:center;color:#fbbf24"></div>
+<div class="chart-box">
+<div style="display:flex;justify-content:space-between;align-items:center;font-size:.76rem;color:#94a3b8;margin-bottom:6px">
+<span>📈 چاڕتی مێژوویی کڕین و فرۆشتن (تەن):</span>
+<span><b style="color:#10b981">● کڕین</b> | <b style="color:#ef4444">● فرۆشتن</b></span>
 </div>
-</div>
-<div class="bar-wrap">
-<div class="bar-lbl"><span>🟢 ڕێژەی کڕین (Buying)</span><b id="buyPct" class="up">0%</b></div>
-<div class="bar-bg"><div id="buyBar" class="bar-fill" style="width:0%;background:#10b981"></div></div>
-</div>
-<div class="bar-wrap" style="margin-bottom:0">
-<div class="bar-lbl"><span>🔴 ڕێژەی فرۆشتن (Selling)</span><b id="sellPct" class="dn">0%</b></div>
-<div class="bar-bg"><div id="sellBar" class="bar-fill" style="width:0%;background:#ef4444"></div></div>
-</div>
-<div id="netStatus" style="margin-top:10px;padding-top:8px;border-top:1px solid #334155;font-size:.82rem;text-align:center;color:#fbbf24"></div>
+<canvas id="reservesHistoryChart"></canvas>
 </div>
 </div>
+</div>
+
 <div id="s2" class="s">
 <h2><span>📊 ڕێژەی سوو</span><span class="badge">● ئۆتۆماتیکی</span></h2>
-<div class="rate-box">
-<div style="font-size:.82rem;color:#94a3b8;margin-bottom:4px">ڕێژەی سووی ئێستای بانکی فیدراڵی ئەمریکا</div>
-<div id="curRate" style="font-size:1.5rem;font-weight:bold;color:#fbbf24;direction:ltr">4.00% - 4.25%</div>
-</div>
+<div class="rate-box"><div style="font-size:.82rem;color:#94a3b8;margin-bottom:4px">ڕێژەی سووی ئێستای بانکی فیدراڵی ئەمریکا</div><div id="curRate" style="font-size:1.5rem;font-weight:bold;color:#fbbf24;direction:ltr">4.00% - 4.25%</div></div>
 <h3>پێشبینی کۆبوونەوەی داهاتوو:</h3>
 <div class="c">زیادکردن (+25 خاڵ): <b id="rHike" class="up">87.0%</b></div>
 <div class="c">جێگیرکردن: <b id="rHold" style="color:#fbbf24">12.0%</b></div>
@@ -88,23 +86,12 @@ nav button.a{color:#fbbf24;font-weight:bold;background:rgba(251,191,36,.1)}
 </tbody></table></div>
 </div>
 
-<div id="s3" class="s">
-<h2><span>🏦 کۆگا و ئامار</span><span class="badge">● ئۆتۆماتیکی</span></h2>
-<div id="vaultsContainer"></div>
-</div>
+<div id="s3" class="s"><h2><span>🏦 کۆگا و ئامار</span><span class="badge">● چاڕتی زیندوو</span></h2><div id="vaultsContainer"></div></div>
 
 <div id="s4" class="s">
 <h2><span>💎 مارکێت کەپ</span><span class="badge">● زیندوو</span></h2>
-<div class="c" style="border-color:#fbbf24">
-<div class="v-title">🥇 زێڕ (Gold) - پلەی ٥</div>
-<div class="v-row"><span>نرخی ئۆنسە</span><b id="gPrice" style="color:#fbbf24">$3,533.60</b></div>
-<div class="v-row"><span>کۆی مارکێت کەپ</span><b id="gCap" style="color:#10b981">$23.73 تریلیۆن</b></div>
-</div>
-<div class="c" style="border-color:#cbd5e1">
-<div class="v-title" style="color:#cbd5e1">🥈 زیو (Silver) - پلەی ٢٠</div>
-<div class="v-row"><span>نرخی ئۆنسە</span><b id="sPrice" style="color:#cbd5e1">$40.57</b></div>
-<div class="v-row"><span>کۆی مارکێت کەپ</span><b id="sCap" style="color:#10b981">$2.28 تریلیۆن</b></div>
-</div>
+<div class="c" style="border-color:#fbbf24"><div class="v-title">🥇 زێڕ (Gold) - پلەی ٥</div><div class="v-row"><span>نرخی ئۆنسە</span><b id="gPrice" style="color:#fbbf24">$3,533.60</b></div><div class="v-row"><span>کۆی مارکێت کەپ</span><b id="gCap" style="color:#10b981">$23.73 تریلیۆن</b></div></div>
+<div class="c" style="border-color:#cbd5e1"><div class="v-title" style="color:#cbd5e1">🥈 زیو (Silver) - پلەی ٢٠</div><div class="v-row"><span>نرخی ئۆنسە</span><b id="sPrice" style="color:#cbd5e1">$40.57</b></div><div class="v-row"><span>کۆی مارکێت کەپ</span><b id="sCap" style="color:#10b981">$2.28 تریلیۆن</b></div></div>
 </div>
 
 <nav>
@@ -113,96 +100,92 @@ nav button.a{color:#fbbf24;font-weight:bold;background:rgba(251,191,36,.1)}
 <button onclick="t('s3',this)">کۆگا و ئامار</button>
 <button onclick="t('s4',this)">مارکێت کەپ</button>
 </nav>
-
 <script>
-const fallback=[
-["ئەمریکا",8133,8133,"2026-09"],["ئەڵمانیا",3349,3349,"2026-09"],["ئیتاڵیا",2452,2452,"2026-06"],
-["فەڕەنسا",2437,2437,"2026-06"],["چین",2410,2346,"2026-09"],["ڕووسیا",2264,2283,"2026-09"],
-["سویسرا",1040,1040,"2026-06"],["هیندستان",881,881,"2026-09"],["ژاپۆن",846,846,"2026-09"],
-["پۆڵەندا",673,632,"2026-09"],["هۆڵەندا",612,612,"2026-09"],["تورکیا",532,531,"2026-09"],
-["سعودیە",323,323,"2026-06"],["بەریتانیا",310,310,"2026-09"],["لوبنان",287,287,"2025-03"],
-["عێراق",176,176,"2026-06"],["جەزائیر",174,174,"2026-06"],["لیبیا",147,147,"2026-03"],
-["میسر",130,130,"2026-09"],["قەتەر",116,115,"2026-06"],["ئوردن",79.8,78.72,"2026-09"],
-["کوەیت",78.98,78.98,"2026-06"],["ئیمارات",74.51,73.52,"2026-06"]
-];
+const fallback=[["ئەمریکا",8133,8133,"2026-09"],["ئەڵمانیا",3349,3349,"2026-09"],["ئیتاڵیا",2452,2452,"2026-06"],["فەڕەنسا",2437,2437,"2026-06"],["چین",2410,2346,"2026-09"],["ڕووسیا",2264,2283,"2026-09"],["سویسرا",1040,1040,"2026-06"],["هیندستان",881,881,"2026-09"],["ژاپۆن",846,846,"2026-09"],["پۆڵەندا",673,632,"2026-09"],["تورکیا",532,531,"2026-09"],["سعودیە",323,323,"2026-06"],["عێراق",176,176,"2026-06"],["ئیمارات",74.51,73.52,"2026-06"]];
+let chartInstances = {};
+let globalHist = {
+    labels: ["١٠-٠١", "١١-٠١", "١٢-٠١", "١٢-١٥", "١٢-٣١", "٠١-٠١"],
+    shfe_g: [115.2, 117.4, 118.9, 119.86, 119.86, 119.86], shfe_s: [1410.5, 1385.0, 1360.2, 1342.5, 1316.7, 1316.7],
+    comex_g: [720.4, 712.0, 705.3, 697.7, 674.9, 674.9], comex_s: [8450.0, 8510.2, 8590.5, 8637.4, 8690.3, 8690.3],
+    lbma_g:, lbma_s:,
+    res_labels: ["٢٠٢٦-٠٤", "٢٠٢٦-٠٥", "٢٠٢٦-٠٦", "٢٠٢٦-٠٧", "٢٠٢٦-٠٨", "٢٠٢٦-٠٩"],
+    res_buy: [68.5, 82.0, 94.2, 75.0, 98.4, 106.99], res_sell: [12.0, 24.5, 15.0, 31.2, 14.0, 19.0]
+};
+
+function drawReservesChart(){
+    const ctx = document.getElementById('reservesHistoryChart'); if(!ctx) return;
+    if(chartInstances['resHist']) chartInstances['resHist'].destroy();
+    chartInstances['resHist'] = new Chart(ctx, {
+        type: 'line',
+        data: { labels: globalHist.res_labels, datasets: [
+            { label: 'کڕین (تەن)', data: globalHist.res_buy, borderColor: '#10b981', backgroundColor: 'rgba(16,185,129,0.15)', borderWidth: 2.5, pointRadius: 3.5, pointBackgroundColor: '#10b981', fill: true, tension: 0.3 },
+            { label: 'فرۆشتن (تەن)', data: globalHist.res_sell, borderColor: '#ef4444', backgroundColor: 'rgba(239,68,68,0.15)', borderWidth: 2.5, pointRadius: 3.5, pointBackgroundColor: '#ef4444', fill: true, tension: 0.3 }
+        ]},
+        options: { responsive: true, plugins: { legend: { display: false } }, scales: { x: { ticks: { color: '#94a3b8', font: { size: 10 } }, grid: { color: 'rgba(51,65,85,0.4)' } }, y: { ticks: { color: '#94a3b8', font: { size: 10 } }, grid: { color: 'rgba(51,65,85,0.4)' } } } }
+    });
+}
 
 function renderReserves(list){
     let totalBuy = 0, totalSell = 0;
     document.getElementById("tb").innerHTML=list.map(r=>{
         let diff = +(r[1]-r[2]).toFixed(2);
-        if(diff > 0) totalBuy += diff;
-        if(diff < 0) totalSell += Math.abs(diff);
+        if(diff > 0) totalBuy += diff; if(diff < 0) totalSell += Math.abs(diff);
         let st = diff>0 ? `<span class="up">+${diff} تەن</span>` : diff<0 ? `<span class="dn">${diff} تەن</span>` : `<span class="eq">جێگیر</span>`;
         return `<tr><td><b>${r[0]}</b></td><td>${r[2].toLocaleString()}</td><td style="color:#fbbf24"><b>${r[1].toLocaleString()}</b></td><td>${st}</td><td class="dt">${r[3]}</td></tr>`;
     }).join("");
-
     totalBuy = +totalBuy.toFixed(2); totalSell = +totalSell.toFixed(2);
-    let totalVol = totalBuy + totalSell;
-    let buyPct = totalVol > 0 ? Math.round((totalBuy / totalVol) * 100) : 0;
-    let sellPct = totalVol > 0 ? 100 - buyPct : 0;
-    let net = +(totalBuy - totalSell).toFixed(2);
-
-    document.getElementById('totBuy').innerText = `+${totalBuy} تەن`;
-    document.getElementById('totSell').innerText = `-${totalSell} تەن`;
-    document.getElementById('buyPct').innerText = `${buyPct}%`;
-    document.getElementById('sellPct').innerText = `${sellPct}%`;
-    document.getElementById('buyBar').style.width = `${buyPct}%`;
-    document.getElementById('sellBar').style.width = `${sellPct}%`;
-    document.getElementById('netStatus').innerHTML = net >= 0 
-        ? `پوختەی گشتی: <b class="up">+${net} تەن کڕینی زیاتر</b> لە فرۆشتن` 
-        : `پوختەی گشتی: <b class="dn">${net} تەن فرۆشتنی زیاتر</b> لە کڕین`;
+    let totalVol = totalBuy + totalSell, buyPct = totalVol > 0 ? Math.round((totalBuy / totalVol) * 100) : 0, sellPct = totalVol > 0 ? 100 - buyPct : 0, net = +(totalBuy - totalSell).toFixed(2);
+    document.getElementById('totBuy').innerText = `+${totalBuy} تەن`; document.getElementById('totSell').innerText = `-${totalSell} تەن`;
+    document.getElementById('buyPct').innerText = `${buyPct}%`; document.getElementById('sellPct').innerText = `${sellPct}%`;
+    document.getElementById('buyBar').style.width = `${buyPct}%`; document.getElementById('sellBar').style.width = `${sellPct}%`;
+    document.getElementById('netStatus').innerHTML = net >= 0 ? `پوختەی گشتی: <b class="up">+${net} تەن کڕینی زیاتر</b> لە فرۆشتن` : `پوختەی گشتی: <b class="dn">${net} تەن فرۆشتنی زیاتر</b> لە کڕین`;
+    globalHist.res_buy[globalHist.res_buy.length - 1] = totalBuy; globalHist.res_sell[globalHist.res_sell.length - 1] = totalSell;
+    setTimeout(drawReservesChart, 50);
 }
 renderReserves(fallback);
 
-const vaultsData = [
-    { name: "🇨🇳 کۆگای شەنگەهای (SHFE)", gCur: 119.86, gPrev: 119.86, sCur: 1316.7, sPrev: 1342.5 },
-    { name: "🇺🇸 کۆگای کۆمێکس (COMEX)", gCur: 674.9, gPrev: 697.7, sCur: 8690.3, sPrev: 8637.4 },
-    { name: "🇬🇧 کۆگای لەندەن (LBMA)", gCur: 9771.0, gPrev: 9693.5, sCur: 27992.0, sPrev: 28887.5 }
-];
-
-function renderVaults(vList){
-    document.getElementById('vaultsContainer').innerHTML = vList.map(v => {
-        const gDiff = +(v.gCur - v.gPrev).toFixed(2);
-        const gPct = v.gPrev ? +((gDiff / v.gPrev) * 100).toFixed(2) : 0;
-        const gStatus = gDiff > 0 ? `<span class="up">زیادی کردووە (+${gDiff} تەن | +${gPct}%)</span>` : gDiff < 0 ? `<span class="dn">کەمی کردووە (${gDiff} تەن | ${gPct}%)</span>` : `<span class="eq">جێگیرە (0 تەن | 0%)</span>`;
-        const sDiff = +(v.sCur - v.sPrev).toFixed(2);
-        const sPct = v.sPrev ? +((sDiff / v.sPrev) * 100).toFixed(2) : 0;
-        const sStatus = sDiff > 0 ? `<span class="up">زیادی کردووە (+${sDiff} تەن | +${sPct}%)</span>` : sDiff < 0 ? `<span class="dn">کەمی کردووە (${sDiff} تەن | ${sPct}%)</span>` : `<span class="eq">جێگیرە (0 تەن | 0%)</span>`;
-        const total = v.gCur + v.sCur;
-        const gShare = total > 0 ? Math.max(4, Math.round((v.gCur / total) * 100)) : 50;
-        const sShare = 100 - gShare;
-
-        return `<div class="c"><div class="v-title">${v.name}</div><div class="v-row"><span>🥇 کۆگای زێڕ</span><b style="color:#fbbf24">${v.gCur.toLocaleString()} تەن</b>${gStatus}</div><div class="v-row"><span>🥈 کۆگای زیو</span><b style="color:#cbd5e1">${v.sCur.toLocaleString()} تەن</b>${sStatus}</div><div class="v-chart"><div style="font-size:.76rem;color:#94a3b8;margin-bottom:8px">📊 چاڕتی ڕێژەی زێڕ و زیو لەم کۆگایەدا:</div><div class="bar-wrap"><div class="bar-lbl"><span>🥇 زێڕ (${v.gCur.toLocaleString()} تەن)</span><b style="color:#fbbf24">${gShare}%</b></div><div class="bar-bg"><div class="bar-fill" style="width:${gShare}%;background:#fbbf24"></div></div></div><div class="bar-wrap" style="margin-bottom:0"><div class="bar-lbl"><span>🥈 زیو (${v.sCur.toLocaleString()} تەن)</span><b style="color:#cbd5e1">${sShare}%</b></div><div class="bar-bg"><div class="bar-fill" style="width:${sShare}%;background:#cbd5e1"></div></div></div></div></div>`;
-    }).join('');
+function drawChart(id, labels, data, color, label){
+    const ctx = document.getElementById(id); if(!ctx) return;
+    if(chartInstances[id]) chartInstances[id].destroy();
+    chartInstances[id] = new Chart(ctx, {
+        type: 'line',
+        data: { labels: labels, datasets: [{ label: label, data: data, borderColor: color, backgroundColor: color === '#fbbf24' ? 'rgba(251,191,36,0.15)' : 'rgba(203,213,225,0.15)', borderWidth: 2.5, pointRadius: 3.5, pointBackgroundColor: color, fill: true, tension: 0.3 }] },
+        options: { responsive: true, plugins: { legend: { display: false } }, scales: { x: { ticks: { color: '#94a3b8', font: { size: 10 } }, grid: { color: 'rgba(51,65,85,0.4)' } }, y: { ticks: { color: '#94a3b8', font: { size: 10 } }, grid: { color: 'rgba(51,65,85,0.4)' } } } }
+    });
 }
-renderVaults(vaultsData);
+
+function switchVaultChart(prefix, metal, btn){
+    btn.parentElement.querySelectorAll('button').forEach(b => b.className = '');
+    btn.className = metal === 'g' ? 'active-g' : 'active-s';
+    drawChart('chart_' + prefix, globalHist.labels, globalHist[prefix + '_' + metal], metal === 'g' ? '#fbbf24' : '#cbd5e1', metal === 'g' ? 'زێڕ (تەن)' : 'زیو (تەن)');
+}
+
+function renderVaults(v){
+    const list = [
+        { id: "shfe", name: "🇨🇳 کۆگای شەنگەهای (SHFE)", gCur: v.shfe_g, gPrev: v.shfe_g_prev, sCur: v.shfe_s, sPrev: v.shfe_s_prev },
+        { id: "comex", name: "🇺🇸 کۆگای کۆمێکس (COMEX)", gCur: v.comex_g, gPrev: v.comex_g_prev, sCur: v.comex_s, sPrev: v.comex_s_prev },
+        { id: "lbma", name: "🇬🇧 کۆگای لەندەن (LBMA)", gCur: v.lbma_g, gPrev: v.lbma_g_prev, sCur: v.lbma_s, sPrev: v.lbma_s_prev }
+    ];
+    document.getElementById('vaultsContainer').innerHTML = list.map(item => {
+        const gDiff = +(item.gCur - item.gPrev).toFixed(2), gPct = item.gPrev ? +((gDiff / item.gPrev) * 100).toFixed(2) : 0;
+        const gSt = gDiff > 0 ? `<span class="up">زیادی کردووە (+${gDiff} تەن | +${gPct}%)</span>` : gDiff < 0 ? `<span class="dn">کەمی کردووە (${gDiff} تەن | ${gPct}%)</span>` : `<span class="eq">جێگیرە (0 تەن | 0%)</span>`;
+        const sDiff = +(item.sCur - item.sPrev).toFixed(2), sPct = item.sPrev ? +((sDiff / item.sPrev) * 100).toFixed(2) : 0;
+        const sSt = sDiff > 0 ? `<span class="up">زیادی کردووە (+${sDiff} تەن | +${sPct}%)</span>` : sDiff < 0 ? `<span class="dn">کەمی کردووە (${sDiff} تەن | ${sPct}%)</span>` : `<span class="eq">جێگیرە (0 تەن | 0%)</span>`;
+        return `<div class="c"><div class="v-title">${item.name}</div><div class="v-row"><span>🥇 کۆگای زێڕ</span><b style="color:#fbbf24">${item.gCur.toLocaleString()} تەن</b>${gSt}</div><div class="v-row"><span>🥈 کۆگای زیو</span><b style="color:#cbd5e1">${item.sCur.toLocaleString()} تەن</b>${sSt}</div><div class="chart-box"><div class="chart-tabs"><button class="active-s" onclick="switchVaultChart('${item.id}','s',this)">📈 چاڕتی زیو (تەن)</button><button onclick="switchVaultChart('${item.id}','g',this)">📈 چاڕتی زێڕ (تەن)</button></div><canvas id="chart_${item.id}"></canvas></div></div>`;
+    }).join('');
+    setTimeout(() => { drawChart('chart_shfe', globalHist.labels, globalHist.shfe_s, '#cbd5e1', 'زیو (تەن)'); drawChart('chart_comex', globalHist.labels, globalHist.comex_s, '#cbd5e1', 'زیو (تەن)'); drawChart('chart_lbma', globalHist.labels, globalHist.lbma_s, '#cbd5e1', 'زیو (تەن)'); }, 50);
+}
+renderVaults({ shfe_g: 119.86, shfe_g_prev: 119.86, shfe_s: 1316.7, shfe_s_prev: 1342.5, comex_g: 674.9, comex_g_prev: 697.7, comex_s: 8690.3, comex_s_prev: 8637.4, lbma_g: 9771, lbma_g_prev: 9693.5, lbma_s: 27992, lbma_s_prev: 28887.5 });
 
 async function loadAll(){
     try{
-        const r = await fetch('./data.json?t=' + Date.now());
-        if(!r.ok) return;
+        const r = await fetch('./data.json?t=' + Date.now()); if(!r.ok) return;
         const j = await r.json();
+        if(j.history) globalHist = j.history;
         if(j.reserves) renderReserves(j.reserves);
-        if(j.rates){
-            document.getElementById('curRate').innerText = j.rates.current;
-            document.getElementById('rHike').innerText = j.rates.hike;
-            document.getElementById('rHold').innerText = j.rates.hold;
-            document.getElementById('rCut').innerText = j.rates.cut;
-        }
-        if(j.vaults){
-            const parseT = (str) => parseFloat(String(str).replace(/[^\d.-]/g, '')) || 0;
-            renderVaults([
-                { name: "🇨🇳 کۆگای شەنگەهای (SHFE)", gCur: parseT(j.vaults.shfe_g), gPrev: 119.86, sCur: parseT(j.vaults.shfe_s), sPrev: 1342.5 },
-                { name: "🇺🇸 کۆگای کۆمێکس (COMEX)", gCur: parseT(j.vaults.comex_g), gPrev: 697.7, sCur: parseT(j.vaults.comex_s), sPrev: 8637.4 },
-                { name: "🇬🇧 کۆگای لەندەن (LBMA)", gCur: parseT(j.vaults.lbma_g), gPrev: 9693.5, sCur: parseT(j.vaults.lbma_s), sPrev: 28887.5 }
-            ]);
-        }
-        if(j.marketcap){
-            document.getElementById('gPrice').innerText = j.marketcap.gold_price;
-            document.getElementById('gCap').innerText = j.marketcap.gold_cap;
-            document.getElementById('sPrice').innerText = j.marketcap.silver_price;
-            document.getElementById('sCap').innerText = j.marketcap.silver_cap;
-        }
+        if(j.rates){ document.getElementById('curRate').innerText = j.rates.current; document.getElementById('rHike').innerText = j.rates.hike; document.getElementById('rHold').innerText = j.rates.hold; document.getElementById('rCut').innerText = j.rates.cut; }
+        if(j.vaults && typeof j.vaults.shfe_g === 'number') renderVaults(j.vaults);
+        if(j.marketcap){ document.getElementById('gPrice').innerText = j.marketcap.gold_price; document.getElementById('gCap').innerText = j.marketcap.gold_cap; document.getElementById('sPrice').innerText = j.marketcap.silver_price; document.getElementById('sCap').innerText = j.marketcap.silver_cap; }
     }catch(e){}
 }
 loadAll();
