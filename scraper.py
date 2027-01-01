@@ -32,7 +32,8 @@ res = old.get("reserves", [
 ])
 
 rate = "4.00% - 4.25%"
-mr = re.search(r'(\d+\.\d+)\s*percent', get("https://tradingeconomics.com"))
+u_rate = "https://tradingeconomics.com" + "/united-states/interest-rate"
+mr = re.search(r'(\d+\.\d+)\s*percent', get(u_rate))
 if mr:
     v = float(mr.group(1))
     rate = f"{v-0.25:.2f}% - {v:.2f}%"
@@ -41,12 +42,14 @@ def num(p, t, d):
     m = re.search(p, t)
     return float(m.group(1).replace(',', '')) if m else d
 
-ss = round(num(r'([\d,]+)\s*kg', get("https://metalcharts.org"), 1316700) / 1000, 1)
-sg = round(num(r'([\d,]+)\s*kg', get("https://metalcharts.org"), 119860) / 1000, 2)
-cs = round(num(r'hold\s*<strong>([\d.]+)\s*million', get("https://metalcharts.org"), 279.4) * 31.1035, 1)
-cg = round(num(r'hold\s*<strong>([\d.]+)\s*million', get("https://metalcharts.org"), 21.7) * 31.1035, 1)
+u_mc = "https://metalcharts.org"
+ss = round(num(r'([\d,]+)\s*kg', get(u_mc + "/shfe/silver"), 1316700) / 1000, 1)
+sg = round(num(r'([\d,]+)\s*kg', get(u_mc + "/shfe/gold"), 119860) / 1000, 2)
+cs = round(num(r'hold\s*<strong>([\d.]+)\s*million', get(u_mc + "/comex/silver"), 279.4) * 31.1035, 1)
+cg = round(num(r'hold\s*<strong>([\d.]+)\s*million', get(u_mc + "/comex/gold"), 21.7) * 31.1035, 1)
 
-lh = get("https://lbma.org.uk")
+u_lb = "https://lbma.org.uk" + "/prices-and-data/london-vault-data"
+lh = get(u_lb)
 lg = num(r'gold held in London vaults was\s*([\d,]+)\s*tonnes', lh, 9771.0)
 ls = num(r'were also\s*([\d,]+)\s*tonnes of silver', lh, 27992.0)
 td = now.strftime("%m-%d")
@@ -77,13 +80,14 @@ loc = {
 if "local" in old and isinstance(old["local"], dict):
     loc.update(old["local"])
 
-te = re.sub(r'<[^>]+>', ' ', get("https://t.me"))
+u_tg = "https://t.me" + "/s/"
+te = re.sub(r'<[^>]+>', ' ', get(u_tg + "Borsa_Erbil"))
 me = re.findall(r'هەولێر\s*([\d,]{6,7})', te)
 if me: loc["erbil"] = me[-1]
 mb = re.findall(r'بغداد\s*([\d,]{6,7})', te)
 if mb: loc["baghdad"] = mb[-1]
 
-ts = re.sub(r'<[^>]+>', ' ', get("https://t.me"))
+ts = re.sub(r'<[^>]+>', ' ', get(u_tg + "NrxiDraw24"))
 ms = re.findall(r'([\d,]{6,7})\s*ع[ـ\s]*رض\s*([\d,]{6,7})\s*طل[ـ\s]*ب\s*پێنجی', ts)
 if ms: loc["suli_sell"], loc["suli_buy"] = ms[-1][0], ms[-1][1]
 
@@ -96,12 +100,13 @@ if m3: loc["lira_sell"] = m3[-1]
 m4 = re.findall(r'لیرە.*?[كک]ڕین\s*([\d,]{3,4})', ts, re.S)
 if m4: loc["lira_buy"] = m4[-1]
 
+u_bg = "https://bayargolds.com" + "/market"
 try:
     with sync_playwright() as p:
         browser = p.chromium.launch(headless=True)
         page = browser.new_page()
-        page.goto("https://bayargolds.com", wait_until="networkidle", timeout=30000)
-        page.wait_for_timeout(3000)
+        page.goto(u_bg, wait_until="networkidle", timeout=30000)
+        page.wait_for_timeout(4000)
         bg_text = page.inner_text("body")
         browser.close()
 
@@ -118,8 +123,9 @@ except:
 
 gp = float(loc.get("ounce_gold", "3,576.32").replace(',', ''))
 sp = 42.27
+u_cg = "https://coingecko.com" + "/api/v3/simple/price?ids=pax-gold,kinesis-silver&vs_currencies=usd"
 try:
-    j = json.loads(get("https://coingecko.com"))
+    j = json.loads(get(u_cg))
     sp = j.get("kinesis-silver", {}).get("usd", sp)
 except:
     pass
