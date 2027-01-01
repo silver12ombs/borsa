@@ -46,21 +46,21 @@ u_mc = "https://metalcharts.org"
 v_old = old.get("vaults", {})
 
 ss_raw = num(r'([\d,]+)\s*kg', get(u_mc + "/shfe/silver"), 0)
-ss = round(ss_raw / 1000, 1) if ss_raw > 0 else v_old.get("shfe_s", 1316.7)
+ss = round(ss_raw / 1000, 1) if ss_raw > 10000 else (v_old.get("shfe_s") or 1316.7)
 
 sg_raw = num(r'([\d,]+)\s*kg', get(u_mc + "/shfe/gold"), 0)
-sg = round(sg_raw / 1000, 2) if sg_raw > 0 else v_old.get("shfe_g", 119.86)
+sg = round(sg_raw / 1000, 2) if sg_raw > 1000 else (v_old.get("shfe_g") or 119.86)
 
 cs_raw = num(r'hold\s*<strong>([\d.]+)\s*million', get(u_mc + "/comex/silver"), 0)
-cs = round(cs_raw * 31.1035, 1) if cs_raw > 0 else v_old.get("comex_s", 8690.3)
+cs = round(cs_raw * 31.1035, 1) if cs_raw > 10 else (v_old.get("comex_s") or 8690.3)
 
 cg_raw = num(r'hold\s*<strong>([\d.]+)\s*million', get(u_mc + "/comex/gold"), 0)
-cg = round(cg_raw * 31.1035, 1) if cg_raw > 0 else v_old.get("comex_g", 674.9)
+cg = round(cg_raw * 31.1035, 1) if cg_raw > 1 else (v_old.get("comex_g") or 674.9)
 
 u_lb = "https://lbma.org.uk" + "/prices-and-data/london-vault-data"
 lh = get(u_lb)
-lg = num(r'gold held in London vaults was\s*([\d,]+)\s*tonnes', lh, v_old.get("lbma_g", 9771.0))
-ls = num(r'were also\s*([\d,]+)\s*tonnes of silver', lh, v_old.get("lbma_s", 27992.0))
+lg = num(r'gold held in London vaults was\s*([\d,]+)\s*tonnes', lh, v_old.get("lbma_g") or 9771.0)
+ls = num(r'were also\s*([\d,]+)\s*tonnes of silver', lh, v_old.get("lbma_s") or 27992.0)
 td = now.strftime("%m-%d")
 hist = old.get("history", {
     "labels": ["10-01", "11-01", "12-01", "12-15", "12-31", td],
