@@ -43,15 +43,24 @@ def num(p, t, d):
     return float(m.group(1).replace(',', '')) if m else d
 
 u_mc = "https://metalcharts.org"
-ss = round(num(r'([\d,]+)\s*kg', get(u_mc + "/shfe/silver"), 1316700) / 1000, 1)
-sg = round(num(r'([\d,]+)\s*kg', get(u_mc + "/shfe/gold"), 119860) / 1000, 2)
-cs = round(num(r'hold\s*<strong>([\d.]+)\s*million', get(u_mc + "/comex/silver"), 279.4) * 31.1035, 1)
-cg = round(num(r'hold\s*<strong>([\d.]+)\s*million', get(u_mc + "/comex/gold"), 21.7) * 31.1035, 1)
+v_old = old.get("vaults", {})
+
+ss_raw = num(r'([\d,]+)\s*kg', get(u_mc + "/shfe/silver"), 0)
+ss = round(ss_raw / 1000, 1) if ss_raw > 0 else v_old.get("shfe_s", 1316.7)
+
+sg_raw = num(r'([\d,]+)\s*kg', get(u_mc + "/shfe/gold"), 0)
+sg = round(sg_raw / 1000, 2) if sg_raw > 0 else v_old.get("shfe_g", 119.86)
+
+cs_raw = num(r'hold\s*<strong>([\d.]+)\s*million', get(u_mc + "/comex/silver"), 0)
+cs = round(cs_raw * 31.1035, 1) if cs_raw > 0 else v_old.get("comex_s", 8690.3)
+
+cg_raw = num(r'hold\s*<strong>([\d.]+)\s*million', get(u_mc + "/comex/gold"), 0)
+cg = round(cg_raw * 31.1035, 1) if cg_raw > 0 else v_old.get("comex_g", 674.9)
 
 u_lb = "https://lbma.org.uk" + "/prices-and-data/london-vault-data"
 lh = get(u_lb)
-lg = num(r'gold held in London vaults was\s*([\d,]+)\s*tonnes', lh, 9771.0)
-ls = num(r'were also\s*([\d,]+)\s*tonnes of silver', lh, 27992.0)
+lg = num(r'gold held in London vaults was\s*([\d,]+)\s*tonnes', lh, v_old.get("lbma_g", 9771.0))
+ls = num(r'were also\s*([\d,]+)\s*tonnes of silver', lh, v_old.get("lbma_s", 27992.0))
 td = now.strftime("%m-%d")
 hist = old.get("history", {
     "labels": ["10-01", "11-01", "12-01", "12-15", "12-31", td],
@@ -65,9 +74,12 @@ hist = old.get("history", {
     "res_buy": [68.5, 82, 94.2, 75, 98.4, 106.99],
     "res_sell": [12, 24.5, 15, 31.2, 14, 19]
 })
-hist["shfe_g"][-1] = sg; hist["shfe_s"][-1] = ss
-hist["comex_g"][-1] = cg; hist["comex_s"][-1] = cs
-hist["lbma_g"][-1] = lg; hist["lbma_s"][-1] = ls
+hist["shfe_g"][-1] = sg
+hist["shfe_s"][-1] = ss
+hist["comex_g"][-1] = cg
+hist["comex_s"][-1] = cs
+hist["lbma_g"][-1] = lg
+hist["lbma_s"][-1] = ls
 
 loc = {
     "erbil": "168,650", "baghdad": "168,400",
@@ -83,22 +95,29 @@ if "local" in old and isinstance(old["local"], dict):
 u_tg = "https://t.me" + "/s/"
 te = re.sub(r'<[^>]+>', ' ', get(u_tg + "Borsa_Erbil"))
 me = re.findall(r'هەولێر\s*([\d,]{6,7})', te)
-if me: loc["erbil"] = me[-1]
+if me:
+    loc["erbil"] = me[-1]
 mb = re.findall(r'بغداد\s*([\d,]{6,7})', te)
-if mb: loc["baghdad"] = mb[-1]
+if mb:
+    loc["baghdad"] = mb[-1]
 
 ts = re.sub(r'<[^>]+>', ' ', get(u_tg + "NrxiDraw24"))
 ms = re.findall(r'([\d,]{6,7})\s*ع[ـ\s]*رض\s*([\d,]{6,7})\s*طل[ـ\s]*ب\s*پێنجی', ts)
-if ms: loc["suli_sell"], loc["suli_buy"] = ms[-1][0], ms[-1][1]
+if ms:
+    loc["suli_sell"], loc["suli_buy"] = ms[-1][0], ms[-1][1]
 
-m1 = re.findall(r'زیو.*?فرۆشتن\s*([\d,]{3,5})', ts, re.S)
-if m1: loc["silver_sell"] = m1[-1]
-m2 = re.findall(r'زیو.*?[كک]ڕین\s*([\d,]{3,5})', ts, re.S)
-if m2: loc["silver_buy"] = m2[-1]
-m3 = re.findall(r'لیرە.*?فرۆشتن\s*([\d,]{3,4})', ts, re.S)
-if m3: loc["lira_sell"] = m3[-1]
-m4 = re.findall(r'لیرە.*?[كک]ڕین\s*([\d,]{3,4})', ts, re.S)
-if m4: loc["lira_buy"] = m4[-1]
+m1 = re.findall(r'قاڵب زیو[^@]{1,120}?فرۆشتن\s*([\d,]{4,5})', ts)
+if m1:
+    loc["silver_sell"] = m1[-1]
+m2 = re.findall(r'قاڵب زیو[^@]{1,120}?[كک]ڕین\s*([\d,]{4,5})', ts)
+if m2:
+    loc["silver_buy"] = m2[-1]
+m3 = re.findall(r'لیرەی کەپسی دوبەی[^@]{1,120}?فرۆشتن\s*(\d{3})\b', ts)
+if m3:
+    loc["lira_sell"] = m3[-1]
+m4 = re.findall(r'لیرەی کەپسی دوبەی[^@]{1,120}?[كک]ڕین\s*(\d{3})\b', ts)
+if m4:
+    loc["lira_buy"] = m4[-1]
 
 u_bg = "https://bayargolds.com" + "/market"
 try:
