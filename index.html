@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ku" dir="rtl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>بۆرسە</title>
+<style>
+body{background:#0f172a;color:#f8fafc;font-family:sans-serif;margin:0;padding:12px 12px 70px}
+h2{color:#fbbf24;font-size:1.1rem;margin:0 0 10px}
+.c{background:#1e293b;padding:12px;border-radius:10px;margin-bottom:10px;border:1px solid #334155}
+.s{display:none}.s.a{display:block}
+table{width:100%;border-collapse:collapse}td,th{padding:8px;text-align:right;border-bottom:1px solid #334155;font-size:.9rem}
+nav{position:fixed;bottom:0;left:0;right:0;background:#1e293b;display:flex;border-top:1px solid #334155}
+nav button{flex:1;background:none;border:none;color:#94a3b8;padding:12px 4px;font-size:.8rem}
+nav button.a{color:#fbbf24;font-weight:bold}
+a{color:#fbbf24;text-decoration:none;font-size:.8rem}
+</style>
+</head>
+<body>
+
+<div id="s1" class="s a">
+<h2>🏛️ یەدەگی زێڕ (تەن) - <a href="https://tradingeconomics.com" target="_blank">سەرچاوە ↗</a></h2>
+<div class="c"><table>
+<tr><th>وڵات</th><th>کۆتا</th><th>پێشوو</th></tr>
+<tr><td>ئەمریکا</td><td>8,133</td><td>8,133</td></tr>
+<tr><td>ئەڵمانیا</td><td>3,349</td><td>3,349</td></tr>
+<tr><td>ئیتاڵیا</td><td>2,452</td><td>2,452</td></tr>
+<tr><td>فەڕەنسا</td><td>2,437</td><td>2,437</td></tr>
+<tr><td>چین</td><td>2,410</td><td>2,346</td></tr>
+<tr><td>ڕووسیا</td><td>2,264</td><td>2,283</td></tr>
+<tr><td>تورکیا</td><td>532</td><td>531</td></tr>
+<tr><td>سعودیە</td><td>323</td><td>323</td></tr>
+<tr><td>عێراق</td><td>176</td><td>176</td></tr>
+<tr><td>ئیمارات</td><td>74.5</td><td>73.5</td></tr>
+</table></div></div>
+
+<div id="s2" class="s">
+<h2>📊 ڕێژەی سوو - <a href="https://cmegroup.com" target="_blank">CME FedWatch ↗</a></h2>
+<div class="c">جێگیرکردن: <b style="color:#10b981">78.5%</b></div>
+<div class="c">کەمکردنەوە (-25): <b style="color:#fbbf24">19.2%</b></div>
+<div class="c">زیادکردن (+25): <b style="color:#ef4444">2.3%</b></div>
+</div>
+
+<div id="s3" class="s">
+<h2>🏦 کۆگا و ئامار</h2>
+<div class="c"><b>🇨🇳 SHFE زیو:</b> 1,316,651 kg (42.33M ئۆنسە) - <a href="https://metalcharts.org" target="_blank">سەرچاوە ↗</a></div>
+<div class="c"><b>🇺🇸 COMEX زیو:</b> کۆی گشتی 279.4M ئۆنسە | تۆمارکراو 72.6M (-22.4%) - <a href="https://metalcharts.org" target="_blank">سەرچاوە ↗</a></div>
+<div class="c"><b>🇬🇧 LBMA لەندەن:</b> زێڕ 9,771 تەن ($1.2T) | زیو 27,992 تەن ($39.3B) - <a href="https://lbma.org.uk" target="_blank">سەرچاوە ↗</a></div>
+</div>
+
+<div id="s4" class="s">
+<h2>💎 مارکێت کەپ - <a href="https://assetmarketcap.com" target="_blank">AssetMarketCap ↗</a></h2>
+<div class="c"><b>🥇 زێڕ (پلەی ٥):</b> $23.73 تریلیۆن | نرخ: $3,533.60</div>
+<div class="c"><b>🥈 زیو (پلەی ٢٠):</b> $2.28 تریلیۆن | نرخ: $40.57</div>
+</div>
+
+<nav>
+<button class="a" onclick="t('s1',this)">یەدەگی زێڕ</button>
+<button onclick="t('s2',this)">ڕێژەی سوو</button>
+<button onclick="t('s3',this)">کۆگا و ئامار</button>
+<button onclick="t('s4',this)">مارکێت کەپ</button>
+</nav>
+<script>
+function t(id,b){document.querySelectorAll('.s').forEach(x=>x.classList.remove('a'));document.querySelectorAll('button').forEach(x=>x.classList.remove('a'));document.getElementById(id).classList.add('a');b.classList.add('a')}
+</script>
+</body></html>
