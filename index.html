@@ -5,7 +5,7 @@
 <title>بۆرسە</title>
 <style>
 body{background:#0f172a;color:#f8fafc;font-family:sans-serif;margin:0;padding:12px 10px 75px}
-h2{color:#fbbf24;font-size:1.05rem;margin:0 0 12px}
+h2{color:#fbbf24;font-size:1.05rem;margin:0 0 12px;display:flex;justify-content:space-between;align-items:center}
 h3{color:#cbd5e1;font-size:.92rem;margin:14px 0 8px}
 .c{background:#1e293b;padding:12px;border-radius:10px;margin-bottom:12px;border:1px solid #334155;overflow-x:auto}
 .s{display:none}.s.a{display:block}
@@ -20,6 +20,7 @@ td{padding:9px 6px;text-align:right;border-bottom:1px solid #334155;font-size:.8
 .v-title{font-size:.98rem;font-weight:bold;color:#fbbf24;margin-bottom:10px;padding-bottom:6px;border-bottom:1px solid #334155}
 .v-row{display:flex;justify-content:space-between;align-items:center;padding:9px 10px;background:#0f172a;border-radius:8px;margin-bottom:8px}
 .v-row:last-child{margin-bottom:0}
+.badge{background:rgba(16,185,129,.15);color:#10b981;border:1px solid #10b981;padding:3px 8px;border-radius:12px;font-size:.72rem}
 nav{position:fixed;bottom:0;left:0;right:0;background:#1e293b;display:flex;border-top:1px solid #334155}
 nav button{flex:1;background:none;border:none;color:#94a3b8;padding:12px 4px;font-size:.8rem}
 nav button.a{color:#fbbf24;font-weight:bold;background:rgba(251,191,36,.1)}
@@ -28,7 +29,7 @@ nav button.a{color:#fbbf24;font-weight:bold;background:rgba(251,191,36,.1)}
 <body>
 
 <div id="s1" class="s a">
-<h2>🏛️ یەدەگی زێڕ - لیستی وڵاتان</h2>
+<h2><span>🏛️ یەدەگی زێڕ - لیستی وڵاتان</span><span class="badge" id="updTime">ئۆتۆماتیکی</span></h2>
 <div class="c" style="padding:0"><table>
 <thead><tr><th>وڵات</th><th>کۆتا</th><th>پێشوو</th><th>گۆڕانکاری</th><th>بەروار</th></tr></thead>
 <tbody id="tb"></tbody>
@@ -39,17 +40,14 @@ nav button.a{color:#fbbf24;font-weight:bold;background:rgba(251,191,36,.1)}
 <div class="rate-box">
 <div style="font-size:.82rem;color:#94a3b8;margin-bottom:4px">ڕێژەی سووی ئێستای بانکی فیدراڵی ئەمریکا</div>
 <div style="font-size:1.5rem;font-weight:bold;color:#fbbf24;direction:ltr">4.00% - 4.25%</div>
-<div style="font-size:.75rem;color:#94a3b8;margin-top:4px">کۆتا بڕیار: ٩ی کانوونی یەکەمی ٢٠٢٦</div>
 </div>
-
-<h3>پێشبینی کۆبوونەوەی داهاتوو (٢٧ی ١ی ٢٠٢٧):</h3>
-<div class="c">زیادکردن (+25 خاڵ بۆ 4.25%-4.50%): <b class="up">87.0%</b></div>
-<div class="c">جێگیرکردن (4.00%-4.25%): <b style="color:#fbbf24">12.0%</b></div>
+<h3>پێشبینی کۆبوونەوەی داهاتوو:</h3>
+<div class="c">زیادکردن (+25 خاڵ): <b class="up">87.0%</b></div>
+<div class="c">جێگیرکردن: <b style="color:#fbbf24">12.0%</b></div>
 <div class="c">کەمکردنەوە (-25 خاڵ): <b class="dn">1.0%</b></div>
-
 <h3>📅 خشتەی کۆبوونەوەکانی ٢٠٢٧ (بە کاتی هەولێر/بەغدا):</h3>
 <div class="c" style="padding:0"><table>
-<thead><tr><th>بەرواری کۆبوونەوە</th><th>کاتژمێر</th><th>تێبینی</th></tr></thead>
+<thead><tr><th>بەروار</th><th>کاتژمێر</th><th>تێبینی</th></tr></thead>
 <tbody>
 <tr><td><b>٢٦ - ٢٧ی کانوونی دووەم</b></td><td class="dt">١٠:٠٠ شەو</td><td>بڕیاری ڕێژەی سوو</td></tr>
 <tr><td><b>١٦ - ١٧ی ئازار</b></td><td class="dt">٠٩:٠٠ شەو</td><td>بڕیار + پێشبینییەکان</td></tr>
@@ -57,62 +55,41 @@ nav button.a{color:#fbbf24;font-weight:bold;background:rgba(251,191,36,.1)}
 <tr><td><b>٨ - ٩ی حوزەیران</b></td><td class="dt">٠٩:٠٠ شەو</td><td>بڕیار + پێشبینییەکان</td></tr>
 <tr><td><b>٢٧ - ٢٨ی تەممووز</b></td><td class="dt">٠٩:٠٠ شەو</td><td>بڕیاری ڕێژەی سوو</td></tr>
 <tr><td><b>١٤ - ١٥ی ئەیلوول</b></td><td class="dt">٠٩:٠٠ شەو</td><td>بڕیار + پێشبینییەکان</td></tr>
-<tr><td><b>٢٦ - ٢٧ی تشرینی یەکەم</b></td><td class="dt">٠٩:٠٠ شەو</td><td>ستراتیژی (بێ دەنگدان)</td></tr>
 <tr><td><b>١٦ - ١٧ی تشرینی دووەم</b></td><td class="dt">١٠:٠٠ شەو</td><td>بڕیار + پێشبینییەکان</td></tr>
-</tbody>
-</table></div>
+</tbody></table></div>
 </div>
 
 <div id="s3" class="s">
 <h2>🏦 کۆگا و ئامار</h2>
-
 <div class="c">
 <div class="v-title">🇨🇳 کۆگای شەنگەهای (SHFE)</div>
-<div class="v-row">
-<span>🥇 کۆگای زێڕ</span>
-<b style="color:#fbbf24">119.86 تەن</b>
-<span class="eq">جێگیرە</span>
+<div class="v-row"><span>🥇 کۆگای زێڕ</span><b id="shfeG" style="color:#fbbf24">119.86 تەن</b><span class="eq">جێگیرە</span></div>
+<div class="v-row"><span>🥈 کۆگای زیو</span><b id="shfeS" style="color:#cbd5e1">1,316.7 تەن</b><span class="dn">کەمی کردووە</span></div>
 </div>
-<div class="v-row">
-<span>🥈 کۆگای زیو</span>
-<b style="color:#cbd5e1">1,316.7 تەن</b>
-<span class="dn">کەمی کردووە</span>
-</div>
-</div>
-
 <div class="c">
 <div class="v-title">🇺🇸 کۆگای کۆمێکس (COMEX)</div>
-<div class="v-row">
-<span>🥇 کۆگای زێڕ</span>
-<b style="color:#fbbf24">674.9 تەن</b>
-<span class="dn">کەمی کردووە (-22.8 تەن)</span>
+<div class="v-row"><span>🥇 کۆگای زێڕ</span><b id="comexG" style="color:#fbbf24">674.9 تەن</b><span class="dn">کەمی کردووە</span></div>
+<div class="v-row"><span>🥈 کۆگای زیو</span><b id="comexS" style="color:#cbd5e1">8,690.3 تەن</b><span class="up">زیادی کردووە</span></div>
 </div>
-<div class="v-row">
-<span>🥈 کۆگای زیو</span>
-<b style="color:#cbd5e1">8,690.3 تەن</b>
-<span class="up">زیادی کردووە (+52.9 تەن)</span>
-</div>
-</div>
-
 <div class="c">
 <div class="v-title">🇬🇧 کۆگای لەندەن (LBMA)</div>
-<div class="v-row">
-<span>🥇 کۆگای زێڕ</span>
-<b style="color:#fbbf24">9,771 تەن</b>
-<span class="up">زیادی کردووە (+0.80%)</span>
-</div>
-<div class="v-row">
-<span>🥈 کۆگای زیو</span>
-<b style="color:#cbd5e1">27,992 تەن</b>
-<span class="dn">کەمی کردووە (-3.1%)</span>
-</div>
+<div class="v-row"><span>🥇 کۆگای زێڕ</span><b id="lbmaG" style="color:#fbbf24">9,771 تەن</b><span class="up">زیادی کردووە</span></div>
+<div class="v-row"><span>🥈 کۆگای زیو</span><b id="lbmaS" style="color:#cbd5e1">27,992 تەن</b><span class="dn">کەمی کردووە</span></div>
 </div>
 </div>
 
 <div id="s4" class="s">
-<h2>💎 مارکێت کەپ</h2>
-<div class="c"><b>🥇 زێڕ (پلەی ٥):</b> $23.73 تریلیۆن | نرخ: $3,533.60</div>
-<div class="c"><b>🥈 زیو (پلەی ٢٠):</b> $2.28 تریلیۆن | نرخ: $40.57</div>
+<h2><span>💎 مارکێت کەپ</span><span class="badge">● زیندوو</span></h2>
+<div class="c" style="border-color:#fbbf24">
+<div class="v-title">🥇 زێڕ (Gold) - پلەی ٥</div>
+<div class="v-row"><span>نرخی ئۆنسە</span><b id="gPrice" style="color:#fbbf24">$3,533.60</b></div>
+<div class="v-row"><span>کۆی مارکێت کەپ</span><b id="gCap" style="color:#10b981">$23.73 تریلیۆن</b></div>
+</div>
+<div class="c" style="border-color:#cbd5e1">
+<div class="v-title" style="color:#cbd5e1">🥈 زیو (Silver) - پلەی ٢٠</div>
+<div class="v-row"><span>نرخی ئۆنسە</span><b id="sPrice" style="color:#cbd5e1">$40.57</b></div>
+<div class="v-row"><span>کۆی مارکێت کەپ</span><b id="sCap" style="color:#10b981">$2.28 تریلیۆن</b></div>
+</div>
 </div>
 
 <nav>
@@ -124,35 +101,39 @@ nav button.a{color:#fbbf24;font-weight:bold;background:rgba(251,191,36,.1)}
 
 <script>
 const d=[
-["ئەمریکا",8133,8133,"2026-09"],
-["ئەڵمانیا",3349,3349,"2026-09"],
-["ئیتاڵیا",2452,2452,"2026-06"],
-["فەڕەنسا",2437,2437,"2026-06"],
-["چین",2410,2346,"2026-09"],
-["ڕووسیا",2264,2283,"2026-09"],
-["سویسرا",1040,1040,"2026-06"],
-["هیندستان",881,881,"2026-09"],
-["ژاپۆن",846,846,"2026-09"],
-["پۆڵەندا",673,632,"2026-09"],
-["هۆڵەندا",612,612,"2026-09"],
-["تورکیا",532,531,"2026-09"],
-["سعودیە",323,323,"2026-06"],
-["بەریتانیا",310,310,"2026-09"],
-["لوبنان",287,287,"2025-03"],
-["عێراق",176,176,"2026-06"],
-["جەزائیر",174,174,"2026-06"],
-["لیبیا",147,147,"2026-03"],
-["میسر",130,130,"2026-09"],
-["قەتەر",116,115,"2026-06"],
-["ئوردن",79.8,78.72,"2026-09"],
-["کوەیت",78.98,78.98,"2026-06"],
-["ئیمارات",74.51,73.52,"2026-06"]
+["ئەمریکا",8133,8133,"2026-09"],["ئەڵمانیا",3349,3349,"2026-09"],["ئیتاڵیا",2452,2452,"2026-06"],
+["فەڕەنسا",2437,2437,"2026-06"],["چین",2410,2346,"2026-09"],["ڕووسیا",2264,2283,"2026-09"],
+["سویسرا",1040,1040,"2026-06"],["هیندستان",881,881,"2026-09"],["ژاپۆن",846,846,"2026-09"],
+["پۆڵەندا",673,632,"2026-09"],["هۆڵەندا",612,612,"2026-09"],["تورکیا",532,531,"2026-09"],
+["سعودیە",323,323,"2026-06"],["بەریتانیا",310,310,"2026-09"],["لوبنان",287,287,"2025-03"],
+["عێراق",176,176,"2026-06"],["جەزائیر",174,174,"2026-06"],["لیبیا",147,147,"2026-03"],
+["میسر",130,130,"2026-09"],["قەتەر",116,115,"2026-06"],["ئوردن",79.8,78.72,"2026-09"],
+["کوەیت",78.98,78.98,"2026-06"],["ئیمارات",74.51,73.52,"2026-06"]
 ];
 document.getElementById("tb").innerHTML=d.map(r=>{
 let diff=+(r[1]-r[2]).toFixed(2);
 let st=diff>0?`<span class="up">+${diff} تەن</span>`:diff<0?`<span class="dn">${diff} تەن</span>`:`<span class="eq">جێگیر</span>`;
 return `<tr><td><b>${r[0]}</b></td><td style="color:#fbbf24"><b>${r[1].toLocaleString()}</b></td><td>${r[2].toLocaleString()}</td><td>${st}</td><td class="dt">${r[3]}</td></tr>`;
 }).join("");
+
+async function loadData(){
+    try{
+        const r = await fetch('./data.json?t=' + Date.now());
+        if(!r.ok) return;
+        const j = await r.json();
+        document.getElementById('gPrice').innerText = '$' + j.marketcap.gold_price.toLocaleString();
+        document.getElementById('gCap').innerText = '$' + j.marketcap.gold_cap_t + ' تریلیۆن';
+        document.getElementById('sPrice').innerText = '$' + j.marketcap.silver_price.toLocaleString();
+        document.getElementById('sCap').innerText = '$' + j.marketcap.silver_cap_t + ' تریلیۆن';
+        document.getElementById('shfeG').innerText = j.vaults.shfe_gold;
+        document.getElementById('shfeS').innerText = j.vaults.shfe_silver;
+        document.getElementById('comexG').innerText = j.vaults.comex_gold;
+        document.getElementById('comexS').innerText = j.vaults.comex_silver;
+        document.getElementById('lbmaG').innerText = j.vaults.lbma_gold;
+        document.getElementById('lbmaS').innerText = j.vaults.lbma_silver;
+    }catch(e){}
+}
+loadData();
 function t(id,b){document.querySelectorAll('.s').forEach(x=>x.classList.remove('a'));document.querySelectorAll('button').forEach(x=>x.classList.remove('a'));document.getElementById(id).classList.add('a');b.classList.add('a')}
 </script>
 </body></html>
