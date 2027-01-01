@@ -34,13 +34,13 @@ td{padding:9px 6px;text-align:right;border-bottom:1px solid #334155;font-size:.8
 .svg-wrap{width:100%;height:130px;direction:ltr}
 .svg-lbls{display:flex;justify-content:space-between;font-size:.7rem;color:#94a3b8;margin-top:4px;direction:ltr}
 nav{position:fixed;bottom:0;left:0;right:0;background:#1e293b;display:flex;border-top:1px solid #334155;z-index:99}
-nav button{flex:1;background:none;border:none;color:#94a3b8;padding:12px 4px;font-size:.8rem}
+nav button{flex:1;background:none;border:none;color:#94a3b8;padding:11px 2px;font-size:.74rem}
 nav button.a{color:#fbbf24;font-weight:bold;background:rgba(251,191,36,.1)}
 </style>
 </head>
 <body>
 <div id="s1" class="s a">
-<h2><span>🏛️ یەدەگی زێڕ</span><span class="badge">● خێرا و ئۆتۆماتیکی</span></h2>
+<h2><span>🏛️ یەدەگی زێڕ</span><span class="badge">● ئۆتۆماتیکی</span></h2>
 <div class="c" style="padding:0"><table><thead><tr><th>وڵات</th><th>پێشتر</th><th>نوێ</th><th>گۆڕانکاری</th><th>بەروار</th></tr></thead><tbody id="tb"></tbody></table></div>
 <h3>📊 پوختە و چاڕتی مێژوویی کڕین و فرۆشتن:</h3>
 <div class="c">
@@ -51,13 +51,7 @@ nav button.a{color:#fbbf24;font-weight:bold;background:rgba(251,191,36,.1)}
 <div class="bar-wrap"><div class="bar-lbl"><span>🟢 کڕین</span><b id="buyPct" class="up">0%</b></div><div class="bar-bg"><div id="buyBar" class="bar-fill" style="width:0%;background:#10b981"></div></div></div>
 <div class="bar-wrap"><div class="bar-lbl"><span>🔴 فرۆشتن</span><b id="sellPct" class="dn">0%</b></div><div class="bar-bg"><div id="sellBar" class="bar-fill" style="width:0%;background:#ef4444"></div></div></div>
 <div id="netStatus" style="margin-top:8px;padding-bottom:8px;border-bottom:1px solid #334155;font-size:.82rem;text-align:center;color:#fbbf24"></div>
-<div class="chart-box">
-<div style="display:flex;justify-content:space-between;font-size:.76rem;color:#94a3b8;margin-bottom:6px">
-<span>📈 چاڕتی مێژوویی کڕین و فرۆشتن (تەن):</span>
-<span><b style="color:#10b981">● کڕین</b> | <b style="color:#ef4444">● فرۆشتن</b></span>
-</div>
-<div id="resChart"></div>
-</div>
+<div class="chart-box"><div style="font-size:.76rem;color:#94a3b8;margin-bottom:6px">📈 چاڕتی مێژوویی کڕین و فرۆشتن (تەن):</div><div id="resChart"></div></div>
 </div>
 </div>
 
@@ -87,11 +81,36 @@ nav button.a{color:#fbbf24;font-weight:bold;background:rgba(251,191,36,.1)}
 <div class="c" style="border-color:#cbd5e1"><div class="v-title" style="color:#cbd5e1">🥈 زیو (پلەی ٢٠)</div><div class="v-row"><span>نرخی ئۆنسە</span><b id="sPrice" style="color:#cbd5e1">$40.57</b></div><div class="v-row"><span>مارکێت کەپ</span><b id="sCap" style="color:#10b981">$2.28 تریلیۆن</b></div></div>
 </div>
 
+<div id="s5" class="s">
+<h2><span>💵 بازاڕی ناوخۆ (تەلەگرام)</span><span class="badge">● زیندوو</span></h2>
+<div class="c">
+<div class="v-title">💵 نرخی ١٠٠ دۆلار (هەولێر و بەغدا)</div>
+<div class="v-row"><span>🏛️ بۆرسەی هەولێر</span><b id="locErbil" style="color:#10b981;font-size:1.05rem">168,650</b></div>
+<div class="v-row"><span>🏛️ بۆرسەی بەغدا</span><b id="locBaghdad" style="color:#fbbf24;font-size:1.05rem">168,400</b></div>
+</div>
+<div class="c">
+<div class="v-title">💵 بۆرسەی سلێمانی (پێنجی)</div>
+<div class="v-row"><span>🔵 فرۆشتن (عرض)</span><b id="locSuliSell" style="color:#38bdf8;font-size:1.05rem">168,650</b></div>
+<div class="v-row"><span>🔴 کڕین (طلب)</span><b id="locSuliBuy" style="color:#f87171;font-size:1.05rem">168,600</b></div>
+</div>
+<div class="c">
+<div class="v-title">🪙 قاڵبی زیو ١ کیلۆ (پاڵم)</div>
+<div class="v-row"><span>🔵 فرۆشتن</span><b id="locSilSell" style="color:#38bdf8;font-size:1.05rem">1,397 $</b></div>
+<div class="v-row"><span>🔴 کڕین</span><b id="locSilBuy" style="color:#f87171;font-size:1.05rem">1,395 $</b></div>
+</div>
+<div class="c">
+<div class="v-title">🏵️ لیرەی کەپسی دوبەی (٧.٢ گرام - عەیار ٢٢)</div>
+<div class="v-row"><span>🔵 فرۆشتن</span><b id="locLirSell" style="color:#38bdf8;font-size:1.05rem">773 $</b></div>
+<div class="v-row"><span>🔴 کڕین</span><b id="locLirBuy" style="color:#f87171;font-size:1.05rem">771 $</b></div>
+</div>
+</div>
+
 <nav>
 <button class="a" onclick="t('s1',this)">یەدەگی زێڕ</button>
 <button onclick="t('s2',this)">ڕێژەی سوو</button>
 <button onclick="t('s3',this)">کۆگا و ئامار</button>
 <button onclick="t('s4',this)">مارکێت کەپ</button>
+<button onclick="t('s5',this)">بازاڕی ناوخۆ</button>
 </nav>
 <script>
 const fb=[["ئەمریکا",8133,8133,"2026-09"],["ئەڵمانیا",3349,3349,"2026-09"],["ئیتاڵیا",2452,2452,"2026-06"],["فەڕەنسا",2437,2437,"2026-06"],["چین",2410,2346,"2026-09"],["ڕووسیا",2264,2283,"2026-09"],["سویسرا",1040,1040,"2026-06"],["هیندستان",881,881,"2026-09"],["ژاپۆن",846,846,"2026-09"],["پۆڵەندا",673,632,"2026-09"],["تورکیا",532,531,"2026-09"],["سعودیە",323,323,"2026-06"],["عێراق",176,176,"2026-06"],["ئیمارات",74.51,73.52,"2026-06"]];
@@ -109,24 +128,15 @@ res_sell:[12,24.5,15,31.2,14,19]
 };
 
 function svgLine(lbls, lines){
-const w=300, h=110, pad=12;
-let allVals = lines.flatMap(l=>l.data);
-let min = Math.min(...allVals), max = Math.max(...allVals);
-if(max===min){ max+=1; min-=1; }
-let paths = lines.map(line=>{
-let pts = line.data.map((v,i)=>{
-let x = pad + (i * (w - 2*pad) / Math.max(1, line.data.length - 1));
-let y = h - pad - ((v - min) * (h - 2*pad) / (max - min));
-return `${x.toFixed(1)},${y.toFixed(1)}`;
-});
-let dots = pts.map((p,idx)=>{
-let [cx,cy]=p.split(',');
-return `<circle cx="${cx}" cy="${cy}" r="3.2" fill="${line.color}"/>`;
+const w=300,h=110,pad=12,all=lines.flatMap(l=>l.data);
+let min=Math.min(...all),max=Math.max(...all);
+if(max===min){max+=1;min-=1;}
+let paths=lines.map(l=>{
+let pts=l.data.map((v,i)=>`${(pad+i*(w-2*pad)/Math.max(1,l.data.length-1)).toFixed(1)},${(h-pad-(v-min)*(h-2*pad)/(max-min)).toFixed(1)}`);
+let dots=pts.map(p=>`<circle cx="${p.split(',')[0]}" cy="${p.split(',')[1]}" r="3.2" fill="${l.color}"/>`).join('');
+return `<polyline fill="none" stroke="${l.color}" stroke-width="2.5" points="${pts.join(' ')}"/>${dots}`;
 }).join('');
-return `<polyline fill="none" stroke="${line.color}" stroke-width="2.5" points="${pts.join(' ')}"/>${dots}`;
-}).join('');
-let lblHtml = lbls.map(l=>`<span>${l}</span>`).join('');
-return `<svg viewBox="0 0 ${w} ${h}" class="svg-wrap"><line x1="0" y1="${h-pad}" x2="${w}" y2="${h-pad}" stroke="#334155" stroke-width="1"/><line x1="0" y1="${pad}" x2="${w}" y2="${pad}" stroke="#334155" stroke-width="1" stroke-dasharray="3"/>${paths}</svg><div class="svg-lbls">${lblHtml}</div>`;
+return `<svg viewBox="0 0 ${w} ${h}" class="svg-wrap"><line x1="0" y1="${h-pad}" x2="${w}" y2="${h-pad}" stroke="#334155"/><line x1="0" y1="${pad}" x2="${w}" y2="${pad}" stroke="#334155" stroke-dasharray="3"/>${paths}</svg><div class="svg-lbls">${lbls.map(l=>`<span>${l}</span>`).join('')}</div>`;
 }
 
 function renRes(list){
@@ -156,8 +166,7 @@ renRes(fb);
 function sw(p,m,btn){
 btn.parentElement.querySelectorAll('button').forEach(x=>x.className='');
 btn.className=m==='g'?'ag':'as';
-let col=m==='g'?'#fbbf24':'#cbd5e1';
-document.getElementById('c_'+p).innerHTML=svgLine(gh.labels,[{data:gh[p+'_'+m],color:col}]);
+document.getElementById('c_'+p).innerHTML=svgLine(gh.labels,[{data:gh[p+'_'+m],color:m==='g'?'#fbbf24':'#cbd5e1'}]);
 }
 
 function renV(v){
@@ -171,8 +180,7 @@ let gd=+(x.gc-x.gp).toFixed(2),gp=x.gp?+(gd/x.gp*100).toFixed(2):0;
 let gs=gd>0?`<span class="up">زیاد (+${gd} تەن | +${gp}%)</span>`:gd<0?`<span class="dn">کەم (${gd} تەن | ${gp}%)</span>`:`<span class="eq">جێگیر</span>`;
 let sd=+(x.sc-x.sp).toFixed(2),sp=x.sp?+(sd/x.sp*100).toFixed(2):0;
 let ss=sd>0?`<span class="up">زیاد (+${sd} تەن | +${sp}%)</span>`:sd<0?`<span class="dn">کەم (${sd} تەن | ${sp}%)</span>`:`<span class="eq">جێگیر</span>`;
-let chartHtml=svgLine(gh.labels,[{data:gh[x.i+'_s'],color:'#cbd5e1'}]);
-return `<div class="c"><div class="v-title">${x.n}</div><div class="v-row"><span>🥇 زێڕ</span><b style="color:#fbbf24">${x.gc.toLocaleString()} تەن</b>${gs}</div><div class="v-row"><span>🥈 زیو</span><b style="color:#cbd5e1">${x.sc.toLocaleString()} تەن</b>${ss}</div><div class="chart-box"><div class="chart-tabs"><button class="as" onclick="sw('${x.i}','s',this)">📈 چاڕتی زیو</button><button onclick="sw('${x.i}','g',this)">📈 چاڕتی زێڕ</button></div><div id="c_${x.i}">${chartHtml}</div></div></div>`;
+return `<div class="c"><div class="v-title">${x.n}</div><div class="v-row"><span>🥇 زێڕ</span><b style="color:#fbbf24">${x.gc.toLocaleString()} تەن</b>${gs}</div><div class="v-row"><span>🥈 زیو</span><b style="color:#cbd5e1">${x.sc.toLocaleString()} تەن</b>${ss}</div><div class="chart-box"><div class="chart-tabs"><button class="as" onclick="sw('${x.i}','s',this)">📈 چاڕتی زیو</button><button onclick="sw('${x.i}','g',this)">📈 چاڕتی زێڕ</button></div><div id="c_${x.i}">${svgLine(gh.labels,[{data:gh[x.i+'_s'],color:'#cbd5e1'}])}</div></div></div>`;
 }).join('');
 }
 renV({shfe_g:119.86,shfe_g_prev:119.86,shfe_s:1316.7,shfe_s_prev:1342.5,comex_g:674.9,comex_g_prev:697.7,comex_s:8690.3,comex_s_prev:8637.4,lbma_g:9771,lbma_g_prev:9693.5,lbma_s:27992,lbma_s_prev:28887.5});
@@ -196,6 +204,16 @@ document.getElementById('gPrice').innerText=j.marketcap.gold_price;
 document.getElementById('gCap').innerText=j.marketcap.gold_cap;
 document.getElementById('sPrice').innerText=j.marketcap.silver_price;
 document.getElementById('sCap').innerText=j.marketcap.silver_cap;
+}
+if(j.local){
+document.getElementById('locErbil').innerText=j.local.erbil;
+document.getElementById('locBaghdad').innerText=j.local.baghdad;
+document.getElementById('locSuliSell').innerText=j.local.suli_sell;
+document.getElementById('locSuliBuy').innerText=j.local.suli_buy;
+document.getElementById('locSilSell').innerText=j.local.silver_sell+' $';
+document.getElementById('locSilBuy').innerText=j.local.silver_buy+' $';
+document.getElementById('locLirSell').innerText=j.local.lira_sell+' $';
+document.getElementById('locLirBuy').innerText=j.local.lira_buy+' $';
 }
 }catch(e){}
 }
