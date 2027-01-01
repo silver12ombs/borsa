@@ -110,12 +110,16 @@ try:
         bg_text = page.inner_text("body")
         browser.close()
 
-        all_nums = re.findall(r'\b([5-9]\d{2},\d{3})\b', bg_text)
-        unique_nums = sorted(list(set([n for n in all_nums if 500000 <= int(n.replace(',', '')) <= 999999])), key=lambda x: int(x.replace(',', '')), reverse=True)
-        if len(unique_nums) >= 4:
-            loc["g22"], loc["g21"], loc["g18"], loc["g14"] = unique_nums[0], unique_nums[1], unique_nums[2], unique_nums[3]
+        trans = str.maketrans('٠١٢٣٤٥٦٧٨٩۰۱۲۳۴۵۶۷۸۹', '01234567890123456789')
+        bg_text = bg_text.translate(trans)
 
-        moz = re.search(r'\b([2-5],\d{3}\.\d{2})\b', bg_text)
+        for k, key in [("22", "g22"), ("21", "g21"), ("18", "g18"), ("14", "g14")]:
+            m = re.search(rf'(?:عەیار|عیار|{k}K)\s*{k}?[^\d]{{0,25}}([6-9]\d{{2}}[,\.]?\d{{3}}|[5]\d{{2}}[,\.]?\d{{3}})', bg_text)
+            if m:
+                val = int(re.sub(r'[^\d]', '', m.group(1)))
+                loc[key] = f"{val:,}"
+
+        moz = re.search(r'ئۆنسە[^\d]{0,25}(3,\d{3}\.\d{2}|2,\d{3}\.\d{2}|4,\d{3}\.\d{2})', bg_text)
         if moz:
             loc["ounce_gold"] = moz.group(1)
 except:
