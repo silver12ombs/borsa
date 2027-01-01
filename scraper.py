@@ -1,5 +1,5 @@
 import json, urllib.request, re, os
-from datetime import datetime
+from datetime import datetime, timedelta
 
 headers = {'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64)'}
 
@@ -18,6 +18,10 @@ if os.path.exists("data.json"):
             old_data = json.load(f)
     except:
         pass
+
+# کاتی هەولێر و بەغدا (UTC+3)
+erbil_now = datetime.utcnow() + timedelta(hours=3)
+updated_str = erbil_now.strftime("%H:%M | %Y-%m-%d")
 
 # ١. یەدەگی زێڕ
 reserves_list = old_data.get("reserves", [
@@ -52,7 +56,7 @@ lbma_html = fetch_text("https://lbma.org.uk")
 lbma_g_t = extract_num(r'gold held in London vaults was\s*([\d,]+)\s*tonnes', lbma_html, 9771.0)
 lbma_s_t = extract_num(r'were also\s*([\d,]+)\s*tonnes of silver', lbma_html, 27992.0)
 
-today_str = datetime.utcnow().strftime("%m-%d")
+today_str = erbil_now.strftime("%m-%d")
 default_hist = {
     "labels": ["10-01", "11-01", "12-01", "12-15", "12-31", today_str],
     "shfe_g": [115.2, 117.4, 118.9, 119.86, 119.86, shfe_g_t],
@@ -121,7 +125,7 @@ except:
     pass
 
 output = {
-    "updated": datetime.utcnow().strftime("%Y-%m-%d %H:%M"),
+    "updated": updated_str,
     "reserves": reserves_list,
     "rates": {"current": fed_rate, "hike": "87.0%", "hold": "12.0%", "cut": "1.0%"},
     "vaults": {
