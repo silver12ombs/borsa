@@ -27,8 +27,8 @@ td{padding:9px 6px;text-align:right;border-bottom:1px solid #334155;font-size:.8
 .bar-bg{width:100%;height:10px;background:#0f172a;border-radius:6px;overflow:hidden}
 .bar-fill{height:100%;border-radius:6px}
 .chart-box{background:#0f172a;padding:10px;border-radius:8px;border:1px solid #334155;margin-top:10px}
-.chart-tabs{display:flex;gap:6px;margin-bottom:8px}
-.chart-tabs button{flex:1;padding:6px;border-radius:6px;border:1px solid #334155;background:#1e293b;color:#94a3b8;font-size:.78rem}
+.chart-tabs{display:flex;gap:6px}
+.chart-tabs button{flex:1;padding:7px;border-radius:6px;border:1px solid #334155;background:#1e293b;color:#94a3b8;font-size:.78rem;cursor:pointer}
 .chart-tabs button.ag{background:rgba(251,191,36,.15);color:#fbbf24;border-color:#fbbf24;font-weight:bold}
 .chart-tabs button.as{background:rgba(203,213,225,.15);color:#f8fafc;border-color:#cbd5e1;font-weight:bold}
 .svg-wrap{width:100%;height:130px;direction:ltr}
@@ -39,49 +39,8 @@ nav button.a{color:#fbbf24;font-weight:bold;background:rgba(251,191,36,.1)}
 </style>
 </head>
 <body>
-<div id="s1" class="s a">
-<h2><span>🏛️ یەدەگی زێڕ</span><span class="badge upd">● زیندوو</span></h2>
-<div class="c" style="padding:0"><table><thead><tr><th>وڵات</th><th>پێشتر</th><th>نوێ</th><th>گۆڕانکاری</th><th>بەروار</th></tr></thead><tbody id="tb"></tbody></table></div>
-<h3>📊 پوختە و چاڕتی مێژوویی کڕین و فرۆشتن:</h3>
-<div class="c">
-<div class="sum-grid">
-<div class="sum-box" style="border-color:#10b981"><div style="font-size:.75rem;color:#94a3b8">کۆی کڕدراو</div><div id="totBuy" style="font-size:1.1rem;font-weight:bold;color:#10b981">+0 تەن</div></div>
-<div class="sum-box" style="border-color:#ef4444"><div style="font-size:.75rem;color:#94a3b8">کۆی فرۆشراو</div><div id="totSell" style="font-size:1.1rem;font-weight:bold;color:#ef4444">-0 تەن</div></div>
-</div>
-<div class="bar-wrap"><div class="bar-lbl"><span>🟢 کڕین</span><b id="buyPct" class="up">0%</b></div><div class="bar-bg"><div id="buyBar" class="bar-fill" style="width:0%;background:#10b981"></div></div></div>
-<div class="bar-wrap"><div class="bar-lbl"><span>🔴 فرۆشتن</span><b id="sellPct" class="dn">0%</b></div><div class="bar-bg"><div id="sellBar" class="bar-fill" style="width:0%;background:#ef4444"></div></div></div>
-<div id="netStatus" style="margin-top:8px;padding-bottom:8px;border-bottom:1px solid #334155;font-size:.82rem;text-align:center;color:#fbbf24"></div>
-<div class="chart-box"><div style="font-size:.76rem;color:#94a3b8;margin-bottom:6px">📈 چاڕتی مێژوویی کڕین و فرۆشتن (تەن):</div><div id="resChart"></div></div>
-</div>
-</div>
-
-<div id="s2" class="s">
-<h2><span>📊 ڕێژەی سوو</span><span class="badge upd">● زیندوو</span></h2>
-<div class="rate-box"><div style="font-size:.82rem;color:#94a3b8">ڕێژەی سووی ئێستای فیدراڵی ئەمریکا</div><div id="curRate" style="font-size:1.5rem;font-weight:bold;color:#fbbf24;direction:ltr">4.00% - 4.25%</div></div>
-<div class="c">زیادکردن (+25): <b id="rHike" class="up">87.0%</b></div>
-<div class="c">جێگیرکردن: <b id="rHold" style="color:#fbbf24">12.0%</b></div>
-<div class="c">کەمکردنەوە (-25): <b id="rCut" class="dn">1.0%</b></div>
-<h3>📅 کۆبوونەوەکانی ٢٠٢٧ (کاتی هەولێر/بەغدا):</h3>
-<div class="c" style="padding:0"><table><thead><tr><th>بەروار</th><th>کاتژمێر</th><th>تێبینی</th></tr></thead><tbody>
-<tr><td><b>٢٦ - ٢٧ی کانوونی دووەم</b></td><td class="dt">١٠:٠٠ شەو</td><td>بڕیاری ڕێژەی سوو</td></tr>
-<tr><td><b>١٦ - ١٧ی ئازار</b></td><td class="dt">٠٩:٠٠ شەو</td><td>بڕیار + پێشبینییەکان</td></tr>
-<tr><td><b>٢٧ - ٢٨ی نیسان</b></td><td class="dt">٠٩:٠٠ شەو</td><td>بڕیاری ڕێژەی سوو</td></tr>
-<tr><td><b>٨ - ٩ی حوزەیران</b></td><td class="dt">٠٩:٠٠ شەو</td><td>بڕیار + پێشبینییەکان</td></tr>
-<tr><td><b>٢٧ - ٢٨ی تەممووز</b></td><td class="dt">٠٩:٠٠ شەو</td><td>بڕیاری ڕێژەی سوو</td></tr>
-<tr><td><b>١٤ - ١٥ی ئەیلوول</b></td><td class="dt">٠٩:٠٠ شەو</td><td>بڕیار + پێشبینییەکان</td></tr>
-<tr><td><b>١٦ - ١٧ی تشرینی دووەم</b></td><td class="dt">١٠:٠٠ شەو</td><td>بڕیار + پێشبینییەکان</td></tr>
-</tbody></table></div>
-</div>
-
-<div id="s3" class="s"><h2><span>🏦 کۆگا و ئامار</span><span class="badge upd">● زیندوو</span></h2><div id="vCont"></div></div>
-
-<div id="s4" class="s">
-<h2><span>💎 مارکێت کەپ</span><span class="badge upd">● زیندوو</span></h2>
-<div class="c" style="border-color:#fbbf24"><div class="v-title">🥇 زێڕ (پلەی ٥)</div><div class="v-row"><span>نرخی ئۆنسە</span><b id="gPrice" style="color:#fbbf24">$3,576.32</b></div><div class="v-row"><span>مارکێت کەپ</span><b id="gCap" style="color:#10b981">$24.02 تریلیۆن</b></div></div>
-<div class="c" style="border-color:#cbd5e1"><div class="v-title" style="color:#cbd5e1">🥈 زیو (پلەی ٢٠)</div><div class="v-row"><span>نرخی ئۆنسە</span><b id="sPrice" style="color:#cbd5e1">$42.27</b></div><div class="v-row"><span>مارکێت کەپ</span><b id="sCap" style="color:#10b981">$2.38 تریلیۆن</b></div></div>
-</div>
-
-<div id="s5" class="s">
+<!-- ١. بازاڕی ناوخۆ (بەشی یەکەم) -->
+<div id="s5" class="s a">
 <h2><span>💵 بازاڕی ناوخۆ</span><span class="badge upd">● زیندوو</span></h2>
 <div class="c" style="border-color:#fbbf24">
 <div class="v-title">🥇 نرخی زێڕی سەندیکا و ئۆنسە (بەیار گۆڵد)</div>
@@ -113,12 +72,59 @@ nav button.a{color:#fbbf24;font-weight:bold;background:rgba(251,191,36,.1)}
 </div>
 </div>
 
+<!-- ٢. کۆگا و ئامار -->
+<div id="s3" class="s"><h2><span>🏦 کۆگا و ئامار</span><span class="badge upd">● زیندوو</span></h2><div id="vCont"></div></div>
+
+<!-- ٣. یەدەگی زێڕ -->
+<div id="s1" class="s">
+<h2><span>🏛️ یەدەگی زێڕ</span><span class="badge upd">● زیندوو</span></h2>
+<div class="c" style="padding:0"><table><thead><tr><th>وڵات</th><th>پێشتر</th><th>نوێ</th><th>گۆڕانکاری</th><th>بەروار</th></tr></thead><tbody id="tb"></tbody></table></div>
+<h3>📊 پوختە و چاڕتی مێژوویی کڕین و فرۆشتن:</h3>
+<div class="c">
+<div class="sum-grid">
+<div class="sum-box" style="border-color:#10b981"><div style="font-size:.75rem;color:#94a3b8">کۆی کڕدراو</div><div id="totBuy" style="font-size:1.1rem;font-weight:bold;color:#10b981">+0 تەن</div></div>
+<div class="sum-box" style="border-color:#ef4444"><div style="font-size:.75rem;color:#94a3b8">کۆی فرۆشراو</div><div id="totSell" style="font-size:1.1rem;font-weight:bold;color:#ef4444">-0 تەن</div></div>
+</div>
+<div class="bar-wrap"><div class="bar-lbl"><span>🟢 کڕین</span><b id="buyPct" class="up">0%</b></div><div class="bar-bg"><div id="buyBar" class="bar-fill" style="width:0%;background:#10b981"></div></div></div>
+<div class="bar-wrap"><div class="bar-lbl"><span>🔴 فرۆشتن</span><b id="sellPct" class="dn">0%</b></div><div class="bar-bg"><div id="sellBar" class="bar-fill" style="width:0%;background:#ef4444"></div></div></div>
+<div id="netStatus" style="margin-top:8px;padding-bottom:8px;border-bottom:1px solid #334155;font-size:.82rem;text-align:center;color:#fbbf24"></div>
+<div class="chart-box"><div style="font-size:.76rem;color:#94a3b8;margin-bottom:6px">📈 چاڕتی مێژوویی کڕین و فرۆشتن (تەن):</div><div id="resChart"></div></div>
+</div>
+</div>
+
+<!-- ٤. مارکێت کەپ -->
+<div id="s4" class="s">
+<h2><span>💎 مارکێت کەپ</span><span class="badge upd">● زیندوو</span></h2>
+<div class="c" style="border-color:#fbbf24"><div class="v-title">🥇 زێڕ (پلەی ٥)</div><div class="v-row"><span>نرخی ئۆنسە</span><b id="gPrice" style="color:#fbbf24">$3,576.32</b></div><div class="v-row"><span>مارکێت کەپ</span><b id="gCap" style="color:#10b981">$24.02 تریلیۆن</b></div></div>
+<div class="c" style="border-color:#cbd5e1"><div class="v-title" style="color:#cbd5e1">🥈 زیو (پلەی ٢٠)</div><div class="v-row"><span>نرخی ئۆنسە</span><b id="sPrice" style="color:#cbd5e1">$42.27</b></div><div class="v-row"><span>مارکێت کەپ</span><b id="sCap" style="color:#10b981">$2.38 تریلیۆن</b></div></div>
+</div>
+
+<!-- ٥. ڕێژەی سوو -->
+<div id="s2" class="s">
+<h2><span>📊 ڕێژەی سوو</span><span class="badge upd">● زیندوو</span></h2>
+<div class="rate-box"><div style="font-size:.82rem;color:#94a3b8">ڕێژەی سووی ئێستای فیدراڵی ئەمریکا</div><div id="curRate" style="font-size:1.5rem;font-weight:bold;color:#fbbf24;direction:ltr">4.00% - 4.25%</div></div>
+<div class="c">زیادکردن (+25): <b id="rHike" class="up">87.0%</b></div>
+<div class="c">جێگیرکردن: <b id="rHold" style="color:#fbbf24">12.0%</b></div>
+<div class="c">کەمکردنەوە (-25): <b id="rCut" class="dn">1.0%</b></div>
+<h3>📅 کۆبوونەوەکانی ٢٠٢٧ (کاتی هەولێر/بەغدا):</h3>
+<div class="c" style="padding:0"><table><thead><tr><th>بەروار</th><th>کاتژمێر</th><th>تێبینی</th></tr></thead><tbody>
+<tr><td><b>٢٦ - ٢٧ی کانوونی دووەم</b></td><td class="dt">١٠:٠٠ شەو</td><td>بڕیاری ڕێژەی سوو</td></tr>
+<tr><td><b>١٦ - ١٧ی ئازار</b></td><td class="dt">٠٩:٠٠ شەو</td><td>بڕیار + پێشبینییەکان</td></tr>
+<tr><td><b>٢٧ - ٢٨ی نیسان</b></td><td class="dt">٠٩:٠٠ شەو</td><td>بڕیاری ڕێژەی سوو</td></tr>
+<tr><td><b>٨ - ٩ی حوزەیران</b></td><td class="dt">٠٩:٠٠ شەو</td><td>بڕیار + پێشبینییەکان</td></tr>
+<tr><td><b>٢٧ - ٢٨ی تەممووز</b></td><td class="dt">٠٩:٠٠ شەو</td><td>بڕیاری ڕێژەی سوو</td></tr>
+<tr><td><b>١٤ - ١٥ی ئەیلوول</b></td><td class="dt">٠٩:٠٠ شەو</td><td>بڕیار + پێشبینییەکان</td></tr>
+<tr><td><b>١٦ - ١٧ی تشرینی دووەم</b></td><td class="dt">١٠:٠٠ شەو</td><td>بڕیار + پێشبینییەکان</td></tr>
+</tbody></table></div>
+</div>
+
+<!-- شریتی خوارەوە بە ڕیزبەندی نوێ -->
 <nav>
-<button class="a" onclick="t('s1',this)">یەدەگی زێڕ</button>
-<button onclick="t('s2',this)">ڕێژەی سوو</button>
-<button onclick="t('s3',this)">کۆگا و ئامار</button>
-<button onclick="t('s4',this)">مارکێت کەپ</button>
-<button onclick="t('s5',this)">بازاڕی ناوخۆ</button>
+<button id="b_s5" class="a" onclick="t('s5')">بازاڕی ناوخۆ</button>
+<button id="b_s3" onclick="t('s3')">کۆگا و ئامار</button>
+<button id="b_s1" onclick="t('s1')">یەدەگی زێڕ</button>
+<button id="b_s4" onclick="t('s4')">مارکێت کەپ</button>
+<button id="b_s2" onclick="t('s2')">ڕێژەی سوو</button>
 </nav>
 <script>
 const fb=[["ئەمریکا",8133,8133,"2026-09"],["ئەڵمانیا",3349,3349,"2026-09"],["ئیتاڵیا",2452,2452,"2026-06"],["فەڕەنسا",2437,2437,"2026-06"],["چین",2410,2346,"2026-09"],["ڕووسیا",2264,2283,"2026-09"],["سویسرا",1040,1040,"2026-06"],["هیندستان",881,881,"2026-09"],["ژاپۆن",846,846,"2026-09"],["پۆڵەندا",673,632,"2026-09"],["تورکیا",532,531,"2026-09"],["سعودیە",323,323,"2026-06"],["عێراق",176,176,"2026-06"],["ئیمارات",74.51,73.52,"2026-06"]];
@@ -172,9 +178,13 @@ document.getElementById('resChart').innerHTML=svgLine(gh.res_labels,[{data:gh.re
 renRes(fb);
 
 function sw(p,m,btn){
+const box=document.getElementById('c_'+p);
+const isSame=btn.className===(m==='g'?'ag':'as');
 btn.parentElement.querySelectorAll('button').forEach(x=>x.className='');
+if(isSame){box.style.display='none';box.innerHTML='';return;}
 btn.className=m==='g'?'ag':'as';
-document.getElementById('c_'+p).innerHTML=svgLine(gh.labels,[{data:gh[p+'_'+m],color:m==='g'?'#fbbf24':'#cbd5e1'}]);
+box.style.display='block';
+box.innerHTML=svgLine(gh.labels,[{data:gh[p+'_'+m],color:m==='g'?'#fbbf24':'#cbd5e1'}]);
 }
 
 function renV(v){
@@ -188,7 +198,7 @@ let gd=+(x.gc-x.gp).toFixed(2),gp=x.gp?+(gd/x.gp*100).toFixed(2):0;
 let gs=gd>0?`<span class="up">زیاد (+${gd} تەن | +${gp}%)</span>`:gd<0?`<span class="dn">کەم (${gd} تەن | ${gp}%)</span>`:`<span class="eq">جێگیر</span>`;
 let sd=+(x.sc-x.sp).toFixed(2),sp=x.sp?+(sd/x.sp*100).toFixed(2):0;
 let ss=sd>0?`<span class="up">زیاد (+${sd} تەن | +${sp}%)</span>`:sd<0?`<span class="dn">کەم (${sd} تەن | ${sp}%)</span>`:`<span class="eq">جێگیر</span>`;
-return `<div class="c"><div class="v-title">${x.n}</div><div class="v-row"><span>🥇 زێڕ</span><b style="color:#fbbf24">${x.gc.toLocaleString()} تەن</b>${gs}</div><div class="v-row"><span>🥈 زیو</span><b style="color:#cbd5e1">${x.sc.toLocaleString()} تەن</b>${ss}</div><div class="chart-box"><div class="chart-tabs"><button class="as" onclick="sw('${x.i}','s',this)">📈 چاڕتی زیو</button><button onclick="sw('${x.i}','g',this)">📈 چاڕتی زێڕ</button></div><div id="c_${x.i}">${svgLine(gh.labels,[{data:gh[x.i+'_s'],color:'#cbd5e1'}])}</div></div></div>`;
+return `<div class="c"><div class="v-title">${x.n}</div><div class="v-row"><span>🥇 زێڕ</span><b style="color:#fbbf24">${x.gc.toLocaleString()} تەن</b>${gs}</div><div class="v-row"><span>🥈 زیو</span><b style="color:#cbd5e1">${x.sc.toLocaleString()} تەن</b>${ss}</div><div class="chart-box"><div class="chart-tabs"><button onclick="sw('${x.i}','s',this)">📈 چاڕتی زیو</button><button onclick="sw('${x.i}','g',this)">📈 چاڕتی زێڕ</button></div><div id="c_${x.i}" style="display:none;margin-top:8px"></div></div></div>`;
 }).join('');
 }
 renV({shfe_g:119.86,shfe_g_prev:119.86,shfe_s:1316.7,shfe_s_prev:1342.5,comex_g:674.9,comex_g_prev:697.7,comex_s:8690.3,comex_s_prev:8637.4,lbma_g:9771,lbma_g_prev:9693.5,lbma_s:27992,lbma_s_prev:28887.5});
@@ -198,9 +208,7 @@ try{
 const r=await fetch('./data.json?t='+Date.now());
 if(!r.ok)return;
 const j=await r.json();
-if(j.updated){
-document.querySelectorAll('.upd').forEach(el=>el.innerText='● '+j.updated);
-}
+if(j.updated)document.querySelectorAll('.upd').forEach(el=>el.innerText='● '+j.updated);
 if(j.history)gh=j.history;
 if(j.reserves)renRes(j.reserves);
 if(j.rates){
@@ -235,12 +243,18 @@ if(j.local.g14)document.getElementById('locG14').innerText=j.local.g14+' دین�
 }
 load();
 setInterval(load, 60000);
-function t(id,b){
+
+function t(id){
 document.querySelectorAll('.s').forEach(x=>x.classList.remove('a'));
 document.querySelectorAll('nav button').forEach(x=>x.classList.remove('a'));
-document.getElementById(id).classList.add('a');
-b.classList.add('a');
+const el=document.getElementById(id);
+const btn=document.getElementById('b_'+id);
+if(el)el.classList.add('a');
+if(btn)btn.classList.add('a');
+localStorage.setItem('activeTab', id);
 }
+const saved=localStorage.getItem('activeTab');
+if(saved && document.getElementById(saved)) t(saved);
 </script>
 </body>
 </html>
