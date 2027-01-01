@@ -19,11 +19,9 @@ if os.path.exists("data.json"):
     except:
         pass
 
-# کاتی هەولێر و بەغدا (UTC+3)
 erbil_now = datetime.utcnow() + timedelta(hours=3)
 updated_str = erbil_now.strftime("%H:%M | %Y-%m-%d")
 
-# ١. یەدەگی زێڕ
 reserves_list = old_data.get("reserves", [
     ["ئەمریکا", 8133, 8133, "2026-09"], ["ئەڵمانیا", 3349, 3349, "2026-09"],
     ["ئیتاڵیا", 2452, 2452, "2026-06"], ["فەڕەنسا", 2437, 2437, "2026-06"],
@@ -34,7 +32,6 @@ reserves_list = old_data.get("reserves", [
     ["عێراق", 176, 176, "2026-06"], ["ئیمارات", 74.51, 73.52, "2026-06"]
 ])
 
-# ٢. ڕێژەی سووی ئەمریکا
 fed_rate = "4.00% - 4.25%"
 rate_html = fetch_text("https://tradingeconomics.com")
 m_rate = re.search(r'(\d+\.\d+)\s*percent', rate_html)
@@ -42,7 +39,6 @@ if m_rate:
     val = float(m_rate.group(1))
     fed_rate = f"{val-0.25:.2f}% - {val:.2f}%"
 
-# ٣. کۆگاکان
 def extract_num(pattern, text, default):
     m = re.search(pattern, text)
     return float(m.group(1).replace(',', '')) if m else default
@@ -55,7 +51,6 @@ comex_g_t = round(extract_num(r'hold\s*<strong>([\d.]+)\s*million', fetch_text("
 lbma_html = fetch_text("https://lbma.org.uk")
 lbma_g_t = extract_num(r'gold held in London vaults was\s*([\d,]+)\s*tonnes', lbma_html, 9771.0)
 lbma_s_t = extract_num(r'were also\s*([\d,]+)\s*tonnes of silver', lbma_html, 27992.0)
-
 today_str = erbil_now.strftime("%m-%d")
 default_hist = {
     "labels": ["10-01", "11-01", "12-01", "12-15", "12-31", today_str],
@@ -74,7 +69,6 @@ hist["shfe_g"][-1] = shfe_g_t; hist["shfe_s"][-1] = shfe_s_t
 hist["comex_g"][-1] = comex_g_t; hist["comex_s"][-1] = comex_s_t
 hist["lbma_g"][-1] = lbma_g_t; hist["lbma_s"][-1] = lbma_s_t
 
-# ٤. نرخەکانی تەلەگرام + بەیار گۆڵد
 local = old_data.get("local", {
     "erbil": "168,650", "baghdad": "168,400",
     "suli_sell": "168,650", "suli_buy": "168,600",
@@ -114,7 +108,6 @@ for k, key in [("22K Gold", "g22"), ("21K Gold", "g21"), ("18K Gold", "g18"), ("
 m_oz = re.search(r'ئۆنسە.*?([\d,]+\.\d{2})\s*دۆلار', bg_html, re.S)
 if m_oz: local["ounce_gold"] = m_oz.group(1)
 
-# ٥. مارکێت کەپ
 gold_price = float(local["ounce_gold"].replace(',', ''))
 silver_price = 42.27
 try:
