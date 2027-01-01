@@ -39,16 +39,16 @@ nav button.a{color:#fbbf24;font-weight:bold;background:rgba(251,191,36,.1)}
 </style>
 </head>
 <body>
-<!-- ١. بازاڕی ناوخۆ (بەشی یەکەم) -->
 <div id="s5" class="s a">
 <h2><span>💵 بازاڕی ناوخۆ</span><span class="badge upd">● زیندوو</span></h2>
 <div class="c" style="border-color:#fbbf24">
 <div class="v-title">🥇 نرخی زێڕی سەندیکا و ئۆنسە (بەیار گۆڵد)</div>
 <div class="v-row"><span>🌐 ئۆنسەی زێڕ</span><b id="locOunce" style="color:#10b981;font-size:1.05rem">3,576.32 $</b></div>
-<div class="v-row"><span>🥇 عەیار ٢٢</span><b id="locG22" style="color:#fbbf24;font-size:1.05rem">908,807 دینار</b></div>
-<div class="v-row"><span>🥇 عەیار ٢١</span><b id="locG21" style="color:#fbbf24;font-size:1.05rem">867,497 دینار</b></div>
-<div class="v-row"><span>🥇 عەیار ١٨</span><b id="locG18" style="color:#fbbf24;font-size:1.05rem">743,569 دینار</b></div>
-<div class="v-row"><span>🥇 عەیار ١٤</span><b id="locG14" style="color:#fbbf24;font-size:1.05rem">578,331 دینار</b></div>
+<div class="v-row"><span>🥇 عەیار ٢٢</span><b id="locG22" style="color:#fbbf24;font-size:1.05rem">908,306 دینار</b></div>
+<div class="v-row"><span>🥇 عەیار ٢١</span><b id="locG21" style="color:#fbbf24;font-size:1.05rem">867,018 دینار</b></div>
+<div class="v-row"><span>🥇 عەیار ١٨</span><b id="locG18" style="color:#fbbf24;font-size:1.05rem">743,159 دینار</b></div>
+<div class="v-row"><span>🥇 عەیار ١٤</span><b id="locG14" style="color:#fbbf24;font-size:1.05rem">578,012 دینار</b></div>
+<div class="v-row"><span>🥇 عەیار ٩</span><b id="locG9" style="color:#fbbf24;font-size:1.05rem">371,579 دینار</b></div>
 </div>
 <div class="c">
 <div class="v-title">💵 نرخی ١٠٠ دۆلار (هەولێر و بەغدا)</div>
@@ -72,10 +72,8 @@ nav button.a{color:#fbbf24;font-weight:bold;background:rgba(251,191,36,.1)}
 </div>
 </div>
 
-<!-- ٢. کۆگا و ئامار -->
 <div id="s3" class="s"><h2><span>🏦 کۆگا و ئامار</span><span class="badge upd">● زیندوو</span></h2><div id="vCont"></div></div>
 
-<!-- ٣. یەدەگی زێڕ -->
 <div id="s1" class="s">
 <h2><span>🏛️ یەدەگی زێڕ</span><span class="badge upd">● زیندوو</span></h2>
 <div class="c" style="padding:0"><table><thead><tr><th>وڵات</th><th>پێشتر</th><th>نوێ</th><th>گۆڕانکاری</th><th>بەروار</th></tr></thead><tbody id="tb"></tbody></table></div>
@@ -92,14 +90,12 @@ nav button.a{color:#fbbf24;font-weight:bold;background:rgba(251,191,36,.1)}
 </div>
 </div>
 
-<!-- ٤. مارکێت کەپ -->
 <div id="s4" class="s">
 <h2><span>💎 مارکێت کەپ</span><span class="badge upd">● زیندوو</span></h2>
 <div class="c" style="border-color:#fbbf24"><div class="v-title">🥇 زێڕ (پلەی ٥)</div><div class="v-row"><span>نرخی ئۆنسە</span><b id="gPrice" style="color:#fbbf24">$3,576.32</b></div><div class="v-row"><span>مارکێت کەپ</span><b id="gCap" style="color:#10b981">$24.02 تریلیۆن</b></div></div>
 <div class="c" style="border-color:#cbd5e1"><div class="v-title" style="color:#cbd5e1">🥈 زیو (پلەی ٢٠)</div><div class="v-row"><span>نرخی ئۆنسە</span><b id="sPrice" style="color:#cbd5e1">$42.27</b></div><div class="v-row"><span>مارکێت کەپ</span><b id="sCap" style="color:#10b981">$2.38 تریلیۆن</b></div></div>
 </div>
 
-<!-- ٥. ڕێژەی سوو -->
 <div id="s2" class="s">
 <h2><span>📊 ڕێژەی سوو</span><span class="badge upd">● زیندوو</span></h2>
 <div class="rate-box"><div style="font-size:.82rem;color:#94a3b8">ڕێژەی سووی ئێستای فیدراڵی ئەمریکا</div><div id="curRate" style="font-size:1.5rem;font-weight:bold;color:#fbbf24;direction:ltr">4.00% - 4.25%</div></div>
@@ -118,7 +114,6 @@ nav button.a{color:#fbbf24;font-weight:bold;background:rgba(251,191,36,.1)}
 </tbody></table></div>
 </div>
 
-<!-- شریتی خوارەوە بە ڕیزبەندی نوێ -->
 <nav>
 <button id="b_s5" class="a" onclick="t('s5')">بازاڕی ناوخۆ</button>
 <button id="b_s3" onclick="t('s3')">کۆگا و ئامار</button>
@@ -238,6 +233,7 @@ if(j.local.g22)document.getElementById('locG22').innerText=j.local.g22+' دین�
 if(j.local.g21)document.getElementById('locG21').innerText=j.local.g21+' دینار';
 if(j.local.g18)document.getElementById('locG18').innerText=j.local.g18+' دینار';
 if(j.local.g14)document.getElementById('locG14').innerText=j.local.g14+' دینار';
+if(j.local.g9)document.getElementById('locG9').innerText=j.local.g9+' دینار';
 }
 }catch(e){}
 }
