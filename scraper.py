@@ -1,53 +1,3 @@
-import json, urllib.request, re, os
-from datetime import datetime, timedelta
-
-headers = {'User-Agent': 'Mozilla/5.0'}
-
-def get(u):
-    try:
-        return urllib.request.urlopen(urllib.request.Request(u, headers=headers), timeout=15).read().decode('utf-8', 'ignore')
-    except:
-        return ""
-
-old = {}
-if os.path.exists("data.json"):
-    try:
-        with open("data.json", "r", encoding="utf-8") as f:
-            old = json.load(f)
-    except:
-        pass
-
-now = datetime.utcnow() + timedelta(hours=3)
-upd = now.strftime("%H:%M | %Y-%m-%d")
-
-res = old.get("reserves", [
-    ["ئەمریکا", 8133, 8133, "2026-09"], ["ئەڵمانیا", 3349, 3349, "2026-09"],
-    ["ئیتاڵیا", 2452, 2452, "2026-06"], ["فەڕەنسا", 2437, 2437, "2026-06"],
-    ["چین", 2410, 2346, "2026-09"], ["ڕووسیا", 2264, 2283, "2026-09"],
-    ["سویسرا", 1040, 1040, "2026-06"], ["هیندستان", 881, 881, "2026-09"],
-    ["ژاپۆن", 846, 846, "2026-09"], ["پۆڵەندا", 673, 632, "2026-09"],
-    ["تورکیا", 532, 531, "2026-09"], ["سعودیە", 323, 323, "2026-06"],
-    ["عێراق", 176, 176, "2026-06"], ["ئیمارات", 74.51, 73.52, "2026-06"]
-])
-
-rate = "4.00% - 4.25%"
-mr = re.search(r'(\d+\.\d+)\s*percent', get("https://tradingeconomics.com"))
-if mr:
-    v = float(mr.group(1))
-    rate = f"{v-0.25:.2f}% - {v:.2f}%"
-
-def num(p, t, d):
-    m = re.search(p, t)
-    return float(m.group(1).replace(',', '')) if m else d
-
-ss = round(num(r'([\d,]+)\s*kg', get("https://metalcharts.org"), 1316700) / 1000, 1)
-sg = round(num(r'([\d,]+)\s*kg', get("https://metalcharts.org"), 119860) / 1000, 2)
-cs = round(num(r'hold\s*<strong>([\d.]+)\s*million', get("https://metalcharts.org"), 279.4) * 31.1035, 1)
-cg = round(num(r'hold\s*<strong>([\d.]+)\s*million', get("https://metalcharts.org"), 21.7) * 31.1035, 1)
-
-lh = get("https://lbma.org.uk")
-lg = num(r'gold held in London vaults was\s*([\d,]+)\s*tonnes', lh, 9771.0)
-ls = num(r'were also\s*([\d,]+)\s*tonnes of silver', lh, 27992.0)
 td = now.strftime("%m-%d")
 hist = old.get("history", {
     "labels": ["10-01", "11-01", "12-01", "12-15", "12-31", td],
@@ -81,45 +31,47 @@ if "local" in old and isinstance(old["local"], dict):
 
 te = re.sub(r'<[^>]+>', ' ', get("https://t.me"))
 me = re.findall(r'هەولێر\s*([\d,]{6,7})', te)
-if me:
-    loc["erbil"] = me[-1]
+if me: loc["erbil"] = me[-1]
 mb = re.findall(r'بغداد\s*([\d,]{6,7})', te)
-if mb:
-    loc["baghdad"] = mb[-1]
+if mb: loc["baghdad"] = mb[-1]
 
 ts = re.sub(r'<[^>]+>', ' ', get("https://t.me"))
 ms = re.findall(r'([\d,]{6,7})\s*ع[ـ\s]*رض\s*([\d,]{6,7})\s*طل[ـ\s]*ب\s*پێنجی', ts)
-if ms:
-    loc["suli_sell"], loc["suli_buy"] = ms[-1][0], ms[-1][1]
+if ms: loc["suli_sell"], loc["suli_buy"] = ms[-1][0], ms[-1][1]
 
 m1 = re.findall(r'زیو.*?فرۆشتن\s*([\d,]{3,5})', ts, re.S)
-if m1:
-    loc["silver_sell"] = m1[-1]
+if m1: loc["silver_sell"] = m1[-1]
 m2 = re.findall(r'زیو.*?[كک]ڕین\s*([\d,]{3,5})', ts, re.S)
-if m2:
-    loc["silver_buy"] = m2[-1]
+if m2: loc["silver_buy"] = m2[-1]
 m3 = re.findall(r'لیرە.*?فرۆشتن\s*([\d,]{3,4})', ts, re.S)
-if m3:
-    loc["lira_sell"] = m3[-1]
+if m3: loc["lira_sell"] = m3[-1]
 m4 = re.findall(r'لیرە.*?[كک]ڕین\s*([\d,]{3,4})', ts, re.S)
-if m4:
-    loc["lira_buy"] = m4[-1]
+if m4: loc["lira_buy"] = m4[-1]
 
-bg = re.sub(r'<[^>]+>', ' ', get("https://bayargolds.com"))
-for k, key in [("22K Gold", "g22"), ("21K Gold", "g21"), ("18K Gold", "g18"), ("14K Gold", "g14")]:
-    mg = re.search(rf'{k}.*?([\d,]{{6,7}})', bg, re.S)
-    if mg:
-        loc[key] = mg.group(1)
-moz = re.search(r'ئۆنسە.*?([\d,]+\.\d{2})\s*دۆلار', bg, re.S)
-if moz:
-    loc["ounce_gold"] = moz.group(1)
+try:
+    with sync_playwright() as p:
+        browser = p.chromium.launch()
+        page = browser.new_page()
+        page.goto("https://bayargolds.com", timeout=30000)
+        page.wait_for_timeout(4500)
+        bg_text = page.inner_text("body")
+        browser.close()
+
+        for k, key in [("22K", "g22"), ("21K", "g21"), ("18K", "g18"), ("14K", "g14")]:
+            m = re.search(rf'{k}.*?([4-9]\d{{2}},\d{{3}})', bg_text, re.S)
+            if m:
+                loc[key] = m.group(1)
+
+        moz = re.search(r'([2-5],\d{3}\.\d{2})', bg_text)
+        if moz:
+            loc["ounce_gold"] = moz.group(1)
+except:
+    pass
 
 gp = float(loc.get("ounce_gold", "3,576.32").replace(',', ''))
 sp = 42.27
 try:
     j = json.loads(get("https://coingecko.com"))
-    if not moz:
-        gp = j.get("pax-gold", {}).get("usd", gp)
     sp = j.get("kinesis-silver", {}).get("usd", sp)
 except:
     pass
