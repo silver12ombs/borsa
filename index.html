@@ -3,7 +3,6 @@
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>بۆرسە</title>
-<script src="https://jsdelivr.net"></script>
 <style>
 body{background:#0f172a;color:#f8fafc;font-family:sans-serif;margin:0;padding:12px 10px 75px}
 h2{color:#fbbf24;font-size:1.05rem;margin:0 0 12px;display:flex;justify-content:space-between;align-items:center}
@@ -32,7 +31,8 @@ td{padding:9px 6px;text-align:right;border-bottom:1px solid #334155;font-size:.8
 .chart-tabs button{flex:1;padding:6px;border-radius:6px;border:1px solid #334155;background:#1e293b;color:#94a3b8;font-size:.78rem}
 .chart-tabs button.ag{background:rgba(251,191,36,.15);color:#fbbf24;border-color:#fbbf24;font-weight:bold}
 .chart-tabs button.as{background:rgba(203,213,225,.15);color:#f8fafc;border-color:#cbd5e1;font-weight:bold}
-canvas{max-height:170px;width:100%!important}
+.svg-wrap{width:100%;height:130px;direction:ltr}
+.svg-lbls{display:flex;justify-content:space-between;font-size:.7rem;color:#94a3b8;margin-top:4px;direction:ltr}
 nav{position:fixed;bottom:0;left:0;right:0;background:#1e293b;display:flex;border-top:1px solid #334155;z-index:99}
 nav button{flex:1;background:none;border:none;color:#94a3b8;padding:12px 4px;font-size:.8rem}
 nav button.a{color:#fbbf24;font-weight:bold;background:rgba(251,191,36,.1)}
@@ -40,7 +40,7 @@ nav button.a{color:#fbbf24;font-weight:bold;background:rgba(251,191,36,.1)}
 </head>
 <body>
 <div id="s1" class="s a">
-<h2><span>🏛️ یەدەگی زێڕ</span><span class="badge">● ئۆتۆماتیکی</span></h2>
+<h2><span>🏛️ یەدەگی زێڕ</span><span class="badge">● خێرا و ئۆتۆماتیکی</span></h2>
 <div class="c" style="padding:0"><table><thead><tr><th>وڵات</th><th>پێشتر</th><th>نوێ</th><th>گۆڕانکاری</th><th>بەروار</th></tr></thead><tbody id="tb"></tbody></table></div>
 <h3>📊 پوختە و چاڕتی مێژوویی کڕین و فرۆشتن:</h3>
 <div class="c">
@@ -51,7 +51,13 @@ nav button.a{color:#fbbf24;font-weight:bold;background:rgba(251,191,36,.1)}
 <div class="bar-wrap"><div class="bar-lbl"><span>🟢 کڕین</span><b id="buyPct" class="up">0%</b></div><div class="bar-bg"><div id="buyBar" class="bar-fill" style="width:0%;background:#10b981"></div></div></div>
 <div class="bar-wrap"><div class="bar-lbl"><span>🔴 فرۆشتن</span><b id="sellPct" class="dn">0%</b></div><div class="bar-bg"><div id="sellBar" class="bar-fill" style="width:0%;background:#ef4444"></div></div></div>
 <div id="netStatus" style="margin-top:8px;padding-bottom:8px;border-bottom:1px solid #334155;font-size:.82rem;text-align:center;color:#fbbf24"></div>
-<div class="chart-box"><div style="font-size:.76rem;color:#94a3b8;margin-bottom:6px">📈 چاڕتی مێژوویی کڕین و فرۆشتن (تەن):</div><canvas id="resChart"></canvas></div>
+<div class="chart-box">
+<div style="display:flex;justify-content:space-between;font-size:.76rem;color:#94a3b8;margin-bottom:6px">
+<span>📈 چاڕتی مێژوویی کڕین و فرۆشتن (تەن):</span>
+<span><b style="color:#10b981">● کڕین</b> | <b style="color:#ef4444">● فرۆشتن</b></span>
+</div>
+<div id="resChart"></div>
+</div>
 </div>
 </div>
 
@@ -89,7 +95,6 @@ nav button.a{color:#fbbf24;font-weight:bold;background:rgba(251,191,36,.1)}
 </nav>
 <script>
 const fb=[["ئەمریکا",8133,8133,"2026-09"],["ئەڵمانیا",3349,3349,"2026-09"],["ئیتاڵیا",2452,2452,"2026-06"],["فەڕەنسا",2437,2437,"2026-06"],["چین",2410,2346,"2026-09"],["ڕووسیا",2264,2283,"2026-09"],["سویسرا",1040,1040,"2026-06"],["هیندستان",881,881,"2026-09"],["ژاپۆن",846,846,"2026-09"],["پۆڵەندا",673,632,"2026-09"],["تورکیا",532,531,"2026-09"],["سعودیە",323,323,"2026-06"],["عێراق",176,176,"2026-06"],["ئیمارات",74.51,73.52,"2026-06"]];
-let ch={};
 let gh={
 labels:["10-01","11-01","12-01","12-15","12-31","01-01"],
 shfe_g:[115.2,117.4,118.9,119.86,119.86,119.86],
@@ -103,11 +108,25 @@ res_buy:[68.5,82,94.2,75,98.4,106.99],
 res_sell:[12,24.5,15,31.2,14,19]
 };
 
-function mkChart(id,lbls,sets){
-const c=document.getElementById(id);
-if(!c||typeof Chart==='undefined')return;
-if(ch[id])ch[id].destroy();
-ch[id]=new Chart(c,{type:'line',data:{labels:lbls,datasets:sets},options:{responsive:true,plugins:{legend:{display:false}},scales:{x:{ticks:{color:'#94a3b8',font:{size:10}}},y:{ticks:{color:'#94a3b8',font:{size:10}}}}}});
+function svgLine(lbls, lines){
+const w=300, h=110, pad=12;
+let allVals = lines.flatMap(l=>l.data);
+let min = Math.min(...allVals), max = Math.max(...allVals);
+if(max===min){ max+=1; min-=1; }
+let paths = lines.map(line=>{
+let pts = line.data.map((v,i)=>{
+let x = pad + (i * (w - 2*pad) / Math.max(1, line.data.length - 1));
+let y = h - pad - ((v - min) * (h - 2*pad) / (max - min));
+return `${x.toFixed(1)},${y.toFixed(1)}`;
+});
+let dots = pts.map((p,idx)=>{
+let [cx,cy]=p.split(',');
+return `<circle cx="${cx}" cy="${cy}" r="3.2" fill="${line.color}"/>`;
+}).join('');
+return `<polyline fill="none" stroke="${line.color}" stroke-width="2.5" points="${pts.join(' ')}"/>${dots}`;
+}).join('');
+let lblHtml = lbls.map(l=>`<span>${l}</span>`).join('');
+return `<svg viewBox="0 0 ${w} ${h}" class="svg-wrap"><line x1="0" y1="${h-pad}" x2="${w}" y2="${h-pad}" stroke="#334155" stroke-width="1"/><line x1="0" y1="${pad}" x2="${w}" y2="${pad}" stroke="#334155" stroke-width="1" stroke-dasharray="3"/>${paths}</svg><div class="svg-lbls">${lblHtml}</div>`;
 }
 
 function renRes(list){
@@ -130,7 +149,7 @@ document.getElementById('sellBar').style.width=`${sp}%`;
 document.getElementById('netStatus').innerHTML=n>=0?`پوختە: <b class="up">+${n} تەن کڕینی زیاتر</b>`:`پوختە: <b class="dn">${n} تەن فرۆشتنی زیاتر</b>`;
 gh.res_buy[gh.res_buy.length-1]=b;
 gh.res_sell[gh.res_sell.length-1]=s;
-setTimeout(()=>mkChart('resChart',gh.res_labels,[{data:gh.res_buy,borderColor:'#10b981',backgroundColor:'rgba(16,185,129,.15)',fill:true,tension:.3},{data:gh.res_sell,borderColor:'#ef4444',backgroundColor:'rgba(239,68,68,.15)',fill:true,tension:.3}]),100);
+document.getElementById('resChart').innerHTML=svgLine(gh.res_labels,[{data:gh.res_buy,color:'#10b981'},{data:gh.res_sell,color:'#ef4444'}]);
 }
 renRes(fb);
 
@@ -138,8 +157,7 @@ function sw(p,m,btn){
 btn.parentElement.querySelectorAll('button').forEach(x=>x.className='');
 btn.className=m==='g'?'ag':'as';
 let col=m==='g'?'#fbbf24':'#cbd5e1';
-let bg=m==='g'?'rgba(251,191,36,.15)':'rgba(203,213,225,.15)';
-mkChart('c_'+p,gh.labels,[{data:gh[p+'_'+m],borderColor:col,backgroundColor:bg,fill:true,tension:.3}]);
+document.getElementById('c_'+p).innerHTML=svgLine(gh.labels,[{data:gh[p+'_'+m],color:col}]);
 }
 
 function renV(v){
@@ -153,11 +171,9 @@ let gd=+(x.gc-x.gp).toFixed(2),gp=x.gp?+(gd/x.gp*100).toFixed(2):0;
 let gs=gd>0?`<span class="up">زیاد (+${gd} تەن | +${gp}%)</span>`:gd<0?`<span class="dn">کەم (${gd} تەن | ${gp}%)</span>`:`<span class="eq">جێگیر</span>`;
 let sd=+(x.sc-x.sp).toFixed(2),sp=x.sp?+(sd/x.sp*100).toFixed(2):0;
 let ss=sd>0?`<span class="up">زیاد (+${sd} تەن | +${sp}%)</span>`:sd<0?`<span class="dn">کەم (${sd} تەن | ${sp}%)</span>`:`<span class="eq">جێگیر</span>`;
-return `<div class="c"><div class="v-title">${x.n}</div><div class="v-row"><span>🥇 زێڕ</span><b style="color:#fbbf24">${x.gc.toLocaleString()} تەن</b>${gs}</div><div class="v-row"><span>🥈 زیو</span><b style="color:#cbd5e1">${x.sc.toLocaleString()} تەن</b>${ss}</div><div class="chart-box"><div class="chart-tabs"><button class="as" onclick="sw('${x.i}','s',this)">📈 چاڕتی زیو</button><button onclick="sw('${x.i}','g',this)">📈 چاڕتی زێڕ</button></div><canvas id="c_${x.i}"></canvas></div></div>`;
+let chartHtml=svgLine(gh.labels,[{data:gh[x.i+'_s'],color:'#cbd5e1'}]);
+return `<div class="c"><div class="v-title">${x.n}</div><div class="v-row"><span>🥇 زێڕ</span><b style="color:#fbbf24">${x.gc.toLocaleString()} تەن</b>${gs}</div><div class="v-row"><span>🥈 زیو</span><b style="color:#cbd5e1">${x.sc.toLocaleString()} تەن</b>${ss}</div><div class="chart-box"><div class="chart-tabs"><button class="as" onclick="sw('${x.i}','s',this)">📈 چاڕتی زیو</button><button onclick="sw('${x.i}','g',this)">📈 چاڕتی زێڕ</button></div><div id="c_${x.i}">${chartHtml}</div></div></div>`;
 }).join('');
-setTimeout(()=>{
-['shfe','comex','lbma'].forEach(k=>mkChart('c_'+k,gh.labels,[{data:gh[k+'_s'],borderColor:'#cbd5e1',backgroundColor:'rgba(203,213,225,.15)',fill:true,tension:.3}]));
-},100);
 }
 renV({shfe_g:119.86,shfe_g_prev:119.86,shfe_s:1316.7,shfe_s_prev:1342.5,comex_g:674.9,comex_g_prev:697.7,comex_s:8690.3,comex_s_prev:8637.4,lbma_g:9771,lbma_g_prev:9693.5,lbma_s:27992,lbma_s_prev:28887.5});
 
