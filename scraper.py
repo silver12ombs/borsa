@@ -2,7 +2,7 @@ import json, urllib.request, re, os
 from datetime import datetime, timedelta
 from playwright.sync_api import sync_playwright
 
-headers = {'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64)'}
+headers = {'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36'}
 
 def get(u):
     try:
@@ -61,7 +61,6 @@ u_lb = "https://lbma.org.uk" + "/prices-and-data/london-vault-data"
 lh = get(u_lb)
 lg = num(r'gold held in London vaults was\s*([\d,]+)\s*tonnes', lh, v_old.get("lbma_g") or 9771.0)
 ls = num(r'were also\s*([\d,]+)\s*tonnes of silver', lh, v_old.get("lbma_s") or 27992.0)
-
 td = now.strftime("%m-%d")
 hist = old.get("history", {
     "labels": ["10-01", "11-01", "12-01", "12-15", "12-31", td],
@@ -120,30 +119,43 @@ m4 = re.findall(r'لیرەی کەپسی دوبەی[^@]{1,120}?[كک]ڕین\s*(\d
 if m4:
     loc["lira_buy"] = m4[-1]
 
+# 1. هەوڵدان بۆ گرتنی داتای ڕاستەوخۆی تۆڕی بەیار گۆڵد
 u_bg = "https://bayargolds.com" + "/market"
+net_dumps = []
 try:
     with sync_playwright() as p:
         browser = p.chromium.launch(headless=True)
-        page = browser.new_page()
-        page.goto(u_bg, wait_until="networkidle", timeout=30000)
+        context = browser.new_context(user_agent=headers['User-Agent'])
+        page = context.new_page()
+        page.on("response", lambda r: net_dumps.append(r.text()) if ("bayar" in r.url or "firebase" in r.url or "api" in r.url or "market" in r.url) and r.status == 200 else None)
+        page.goto(u_bg, wait_until="networkidle", timeout=35000)
         page.wait_for_timeout(5000)
-        bg_text = page.inner_text("body")
+        bg_text = page.inner_text("body") + "\n" + "\n".join(net_dumps)
         browser.close()
 
         trans = str.maketrans('٠١٢٣٤٥٦٧٨٩۰۱۲۳۴۵۶۷۸۹', '01234567890123456789')
         bg_text = bg_text.translate(trans)
 
         for k, key in [("22", "g22"), ("21", "g21"), ("18", "g18"), ("14", "g14"), ("9", "g9")]:
-            m = re.search(rf'\b{k}K\s*GOLD.*?([3-9]\d{{2}},\d{{3}})', bg_text, re.S | re.I)
+            m = re.search(rf'(?:{k}K\s*GOLD|عەیار\s*{k}|"k{k}"|"{k}k")[^\d]{{0,40}}([3-9]\d{{2}}[,\.]?\d{{3}})', bg_text, re.S | re.I)
             if m:
-                loc[key] = m.group(1)
+                val = int(re.sub(r'[^\d]', '', m.group(1)))
+                if 300000 <= val <= 1500000:
+                    loc[key] = f"{val:,}"
 
-        moz = re.search(r'ئۆنسە.*?\$([\d,]+\.\d{2})', bg_text, re.S)
+        moz = re.search(r'(?:ئۆنسە|ounce)[^\d]{0,40}\$?([\d,]+\.\d{2})', bg_text, re.S | re.I)
         if moz:
             val = float(moz.group(1).replace(',', ''))
-            loc["ounce_gold"] = f"{val:,.2f}"
+            if 2000 <= val <= 9000:
+                loc["ounce_gold"] = f"{val:,.2f}"
 except:
     pass
+
+# 2. سەرچاوەی یەدەگی ناوخۆ لە کەناڵی تەلەگرامی NrxiDraw24 (ئەگەر پۆستی زێڕی هەبوو)
+for k, key in [("22", "g22"), ("21", "g21"), ("18", "g18"), ("14", "g14"), ("9", "g9")]:
+    mt = re.findall(rf'عەیار\s*{k}[^\d]{{1,20}}([3-9]\d{{2}},\d{{3}})', ts)
+    if mt:
+        loc[key] = mt[-1]
 
 gp = float(loc.get("ounce_gold", "3,576.32").replace(',', ''))
 sp = 42.27
