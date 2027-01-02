@@ -61,6 +61,7 @@ u_lb = "https://lbma.org.uk" + "/prices-and-data/london-vault-data"
 lh = get(u_lb)
 lg = num(r'gold held in London vaults was\s*([\d,]+)\s*tonnes', lh, v_old.get("lbma_g") or 9771.0)
 ls = num(r'were also\s*([\d,]+)\s*tonnes of silver', lh, v_old.get("lbma_s") or 27992.0)
+
 td = now.strftime("%m-%d")
 hist = old.get("history", {
     "labels": ["10-01", "11-01", "12-01", "12-15", "12-31", td],
@@ -82,11 +83,11 @@ hist["lbma_g"][-1] = lg
 hist["lbma_s"][-1] = ls
 
 loc = {
-    "erbil": "168,650", "baghdad": "168,400",
+    "erbil": "168,650", "baghdad": "169,800",
     "suli_sell": "168,650", "suli_buy": "168,600",
     "silver_sell": "1,397", "silver_buy": "1,395",
     "lira_sell": "773", "lira_buy": "771",
-    "g22": "908,306", "g21": "867,018", "g18": "743,159", "g14": "578,012", "g9": "371,579",
+    "g22": "914,507", "g21": "872,939", "g18": "748,233", "g14": "581,959", "g9": "374,117",
     "ounce_gold": "3,576.32"
 }
 if "local" in old and isinstance(old["local"], dict):
@@ -125,7 +126,7 @@ try:
         browser = p.chromium.launch(headless=True)
         page = browser.new_page()
         page.goto(u_bg, wait_until="networkidle", timeout=30000)
-        page.wait_for_timeout(4000)
+        page.wait_for_timeout(5000)
         bg_text = page.inner_text("body")
         browser.close()
 
@@ -133,14 +134,14 @@ try:
         bg_text = bg_text.translate(trans)
 
         for k, key in [("22", "g22"), ("21", "g21"), ("18", "g18"), ("14", "g14"), ("9", "g9")]:
-            m = re.search(rf'(?:عەیار|عیار|{k}K)\s*{k}?[^\d]{{0,25}}([6-9]\d{{2}}[,\.]?\d{{3}}|[3-5]\d{{2}}[,\.]?\d{{3}})', bg_text)
+            m = re.search(rf'\b{k}K\s*GOLD.*?([3-9]\d{{2}},\d{{3}})', bg_text, re.S | re.I)
             if m:
-                val = int(re.sub(r'[^\d]', '', m.group(1)))
-                loc[key] = f"{val:,}"
+                loc[key] = m.group(1)
 
-        moz = re.search(r'ئۆنسە[^\d]{0,25}(3,\d{3}\.\d{2}|2,\d{3}\.\d{2}|4,\d{3}\.\d{2})', bg_text)
+        moz = re.search(r'ئۆنسە.*?\$([\d,]+\.\d{2})', bg_text, re.S)
         if moz:
-            loc["ounce_gold"] = moz.group(1)
+            val = float(moz.group(1).replace(',', ''))
+            loc["ounce_gold"] = f"{val:,.2f}"
 except:
     pass
 
